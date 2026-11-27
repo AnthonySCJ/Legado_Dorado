@@ -1,4 +1,4 @@
-# Joyería [Nombre] — Sitio web
+# Joyería [Legado Dorado] — Sitio web
 
 Proyecto grupal de **Desarrollo de Portales Web** (UNICAH). Sitio web para la joyería de la tía de Anthony: catálogo de productos, detalle, carrito de cotización por WhatsApp, nosotros y contacto.
 
