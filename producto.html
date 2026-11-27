@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Producto | Joyería</title>
+    <meta name="description" content="Detalle del producto." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/grid.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+    <link rel="stylesheet" href="css/producto.css" />
+</head>
+<body data-pagina="producto">
+
+    <div id="navbar"></div>
+
+    <main>
+        
+        <section class="seccion" id="detalle-producto">
+            <div class="container producto-layout">
+
+                <div class="galeria">
+                    <img id="imagen-principal" class="galeria-principal" src="img/placeholder.svg" alt="Producto" />
+                    <div id="miniaturas" class="galeria-miniaturas"></div>
+                </div>
+
+                <div class="producto-info">
+                    <p id="producto-categoria" class="eyebrow">Categoría</p>
+                    <h1 id="producto-nombre">Nombre del producto</h1>
+                    <p id="producto-precio" class="producto-precio">L 0.00</p>
+                    <p id="producto-descripcion" class="producto-descripcion">Descripción del producto.</p>
+
+                    <div class="selector-cantidad">
+                        <button type="button" id="btn-menos" class="btn btn-outline btn-sm" aria-label="Disminuir cantidad">−</button>
+                        <input type="number" id="cantidad" value="1" min="1" aria-label="Cantidad" />
+                        <button type="button" id="btn-mas" class="btn btn-outline btn-sm" aria-label="Aumentar cantidad">+</button>
+                    </div>
+
+                    <button type="button" id="btn-agregar" class="btn btn-primary">Agregar al carrito</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="seccion oculto producto-no-encontrado" id="producto-no-encontrado">
+            <div class="container texto-centro">
+                <h1>Producto no encontrado</h1>
+                <p>Es posible que ya no esté disponible.</p>
+                <a href="catalogo.html" class="btn btn-primary">Volver a la colección</a>
+            </div>
+        </section>
+
+        <section class="seccion fondo-claro" id="relacionados">
+            <div class="container">
+                <div class="seccion-cabecera">
+                    <p class="eyebrow">También te puede gustar</p>
+                    <h2>Productos <em>relacionados</em></h2>
+                </div>
+                <div id="lista-relacionados" class="grid-productos"></div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <div id="footer"></div>
+
+    
+    <script src="js/utils.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/componentes.js"></script>
+    <script src="js/producto.js"></script>
+</body>
+</html>
