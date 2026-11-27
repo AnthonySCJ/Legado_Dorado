@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto | Joyería</title>
+    <meta name="description" content="Escríbenos o visítanos. Estamos para ayudarte." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/grid.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+    <link rel="stylesheet" href="css/contacto.css" />
+</head>
+<body data-pagina="contacto">
+
+    <div id="navbar"></div>
+
+    <main>
+
+        <section class="seccion">
+            <div class="container">
+                <p class="eyebrow">Contacto</p>
+                <h1>Hablemos de tu <em class="resaltado">próxima pieza</em></h1>
+                <p>Escríbenos y te responderemos lo antes posible.</p>
+            </div>
+        </section>
+
+        <section class="seccion" style="padding-top: 0;">
+            <div class="container contacto-layout">
+
+                <form id="form-contacto" class="form-contacto" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" />
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" required placeholder="tucorreo@ejemplo.com" />
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{8}"
+                               data-error="Escribe 8 dígitos, sin guiones" placeholder="99999999" />
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required minlength="10" placeholder="¿En qué te podemos ayudar?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+
+
+                    <p id="mensaje-exito" class="mensaje-exito oculto">¡Gracias! Recibimos tu mensaje.</p>
+                </form>
+
+                <div class="contacto-datos">
+                    <div class="contacto-dato"><h3>Dirección</h3><p>[Dirección de la joyería]</p></div>
+                    <div class="contacto-dato"><h3>Teléfono</h3><p>+504 0000-0000</p></div>
+                    <div class="contacto-dato"><h3>Correo</h3><p>contacto@ejemplo.com</p></div>
+                    <div class="contacto-dato horarios"><h3>Horario</h3><p>Lunes a sábado, 9:00 a.m. a 6:00 p.m.</p></div>
+                    <div class="redes">
+                        <a href="#">Instagram</a> · <a href="#">Facebook</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="seccion fondo-claro" id="mapa-seccion">
+            <div class="container">
+                <div class="mapa">
+
+                    <p class="texto-centro">[Aquí va el mapa]</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/componentes.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>
