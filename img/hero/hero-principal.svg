@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Foto principal">
+  <rect width="1200" height="900" fill="#D9BFA9"/>
+  <g transform="translate(600.0,426.0)" fill="none" stroke="#8A776B" stroke-width="3" stroke-linejoin="round">
+    <path d="M-40 -10 L-20 -40 L20 -40 L40 -10 L0 40 Z"/>
+    <path d="M-40 -10 H40 M-20 -40 L-8 -10 L0 40 M20 -40 L8 -10 L0 40"/>
+  </g>
+  <text x="600.0" y="500.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" letter-spacing="3" fill="#8A776B">FOTO PRINCIPAL</text>
+  <text x="600.0" y="537.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#8A776B">reemplazar por foto real</text>
+</svg>
