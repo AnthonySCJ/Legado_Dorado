@@ -106,4 +106,3 @@ precioMin.addEventListener("input", aplicarFiltros);
 precioMax.addEventListener("input", aplicarFiltros);
 
 mostrarProductos(productos);
-
