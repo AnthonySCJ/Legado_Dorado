@@ -93,3 +93,46 @@
     height: 2px;
     background-color: var(--color-texto);
 }
+
+/* ===== MENÚ RESPONSIVE ===== */
+
+.navbar {
+    position: relative;
+}
+
+@media (max-width: 1024px) {
+    .btn-menu {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background-color: var(--color-fondo);
+        border-bottom: 1px solid var(--color-borde);
+    }
+
+    .menu.abierto {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: var(--espacio-1) var(--espacio-2);
+    }
+
+    .menu li + li {
+        border-top: 1px solid var(--color-borde);
+    }
+
+    .menu a {
+        display: block;
+        padding: 1rem 0;
+    }
+}
