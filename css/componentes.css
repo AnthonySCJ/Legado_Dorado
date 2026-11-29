@@ -1,0 +1,46 @@
+/* css/componentes.css
+   Dueño: Ernesto
+   Estilos del navbar, footer y botones flotantes. */
+
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.navbar-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    min-height: 76px;
+}
+
+.navbar-logo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.7rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-texto);
+}
+
+.navbar-logo em {
+    font-style: italic;
+    color: var(--color-oro);
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-4);
+}
+
+.menu a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-texto);
+}
