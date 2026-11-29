@@ -11,3 +11,13 @@ function obtenerDestacados(limite) {
     return typeof limite === "number" ? destacados.slice(0, limite) : destacados;
 }
 
+/* Precio con formato: usa formatoPrecio de utils.js si ya existe. */
+function precioEnTexto(valor) {
+    if (typeof formatoPrecio === "function") {
+        return formatoPrecio(valor);
+    }
+    return "L " + valor.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
