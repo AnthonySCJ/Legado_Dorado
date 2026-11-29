@@ -1,48 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Colección | Joyería</title>
-    <meta name="description" content="Explora la colección completa: anillos, collares, aretes y pulseras." />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/grid.css" />
-    <link rel="stylesheet" href="css/componentes.css" />
-    <link rel="stylesheet" href="css/catalogo.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre la colección de joyas de Legado Dorado.">
+    <title>Catálogo | Legado Dorado</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/catalogo.css">
 </head>
 
-     
 <body data-pagina="catalogo">
 
-    
     <div id="navbar"></div>
 
     <main>
 
         <section class="seccion catalogo-cabecera">
             <div class="container">
-                <p class="eyebrow">Colección</p>
-                <h1>Toda la <em class="resaltado">colección</em></h1>
-                <p>Filtra por categoría, material o precio para encontrar tu pieza.</p>
+                <p class="eyebrow">Nuestra colección</p>
+
+                <h1>Descubre nuestras <em class="resaltado">joyas</em></h1>
+
+                <p>Encuentra la pieza perfecta para cada ocasión y estilo.</p>
             </div>
         </section>
 
-        <section class="seccion" style="padding-top: 0;">
+        <section class="seccion">
             <div class="container catalogo-layout">
 
-                
-                <aside class="filtros">
-                    <h2>Filtrar</h2>
+                <aside class="filtros" aria-labelledby="titulo-filtros">
+
+                    <h2 id="titulo-filtros">Filtrar productos</h2>
 
                     <div class="campo">
-                        <label for="buscador">Buscar</label>
-                        <input type="search" id="buscador" placeholder="Nombre del producto" />
+                        <label for="buscador">Buscar producto</label>
+                        <input type="search"
+                               id="buscador"
+                               placeholder="¿Qué estás buscando?"
+                               autocomplete="off">
                     </div>
 
                     <div class="campo">
                         <label for="filtro-categoria">Categoría</label>
+
                         <select id="filtro-categoria">
-                            <option value="">Todas</option>
+                            <option value="">Todas las categorías</option>
                             <option value="anillos">Anillos</option>
                             <option value="collares">Collares</option>
                             <option value="aretes">Aretes</option>
@@ -52,48 +58,84 @@
 
                     <div class="campo">
                         <label for="filtro-material">Material</label>
+
                         <select id="filtro-material">
-                            <option value="">Todos</option>
+                            <option value="">Todos los materiales</option>
                             <option value="oro">Oro</option>
                             <option value="plata">Plata</option>
-                            <option value="acero">Acero</option>
+                            <option value="acero">Acero inoxidable</option>
                         </select>
                     </div>
 
-                    <div class="filtros-precio">
-                        <div class="campo">
-                            <label for="precio-min">Precio mín.</label>
-                            <input type="number" id="precio-min" min="0" placeholder="0" />
-                        </div>
-                        <div class="campo">
-                            <label for="precio-max">Precio máx.</label>
-                            <input type="number" id="precio-max" min="0" placeholder="10000" />
-                        </div>
-                    </div>
+                    <fieldset class="filtros-precio">
 
-                    <button type="button" id="btn-limpiar" class="btn btn-outline btn-block">Limpiar filtros</button>
+                        <legend>Rango de precio (L)</legend>
+
+                        <div class="campo">
+                            <label for="precio-min">Precio mínimo</label>
+
+                            <input type="number"
+                                   id="precio-min"
+                                   min="0"
+                                   step="1"
+                                   placeholder="Desde">
+                        </div>
+
+                        <div class="campo">
+                            <label for="precio-max">Precio máximo</label>
+
+                            <input type="number"
+                                   id="precio-max"
+                                   min="0"
+                                   step="1"
+                                   placeholder="Hasta">
+                        </div>
+
+                    </fieldset>
+
+                    <button type="button"
+                            id="btn-limpiar"
+                            class="btn btn-outline btn-block">
+                        Limpiar filtros
+                    </button>
+
                 </aside>
 
-                <div class="catalogo-resultados">
+                <section class="catalogo-resultados" aria-labelledby="titulo-productos">
+
+                    <h2 id="titulo-productos">Nuestros productos</h2>
+
                     <div class="catalogo-barra">
-                        <p id="total-resultados" class="sin-margen"></p>
+
+                        <p id="total-resultados"
+                           class="sin-margen"
+                           aria-live="polite"></p>
+
                         <div class="campo sin-margen">
-                            <label for="orden" class="sr-only">Ordenar por</label>
+
+                            <label for="orden">Ordenar por</label>
+
                             <select id="orden">
-                                <option value="">Ordenar por</option>
+                                <option value="">Orden predeterminado</option>
                                 <option value="precio-asc">Precio: menor a mayor</option>
                                 <option value="precio-desc">Precio: mayor a menor</option>
-                                <option value="nombre">Nombre (A–Z)</option>
+                                <option value="nombre">Nombre (A-Z)</option>
+                                <option value="nombre-desc">Nombre (Z-A)</option>
                             </select>
+
                         </div>
+
                     </div>
 
                     <div id="lista-productos" class="grid-productos"></div>
 
-                    <p id="sin-resultados" class="sin-resultados texto-centro oculto">
+                    <p id="sin-resultados"
+                       class="sin-resultados texto-centro oculto"
+                       role="status">
                         No encontramos productos con esos filtros. Prueba con otros.
                     </p>
-                </div>
+
+                </section>
 
             </div>
         </section>
@@ -108,5 +150,8 @@
     <script src="js/navbar.js"></script>
     <script src="js/componentes.js"></script>
     <script src="js/catalogo.js"></script>
+
 </body>
 </html>
+
+
