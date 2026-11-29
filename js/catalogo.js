@@ -14,9 +14,10 @@ function mostrarProductos(lista) {
     contenedor.innerHTML = lista.map(producto => `
         <article class="tarjeta tarjeta-producto">
 
-            <img src="${producto.imagen}"
-                 alt="${producto.nombre}"
-                 loading="lazy">
+            <img src="${producto.imagen || 'img/placeholder.svg'}"
+                alt="${producto.nombre}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='img/placeholder.svg';">
 
             <div class="tarjeta-contenido">
 
