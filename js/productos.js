@@ -1,3 +1,30 @@
+/*
+    Legado Dorado - Catalogo de productos
+    Responsable: Kevin
+
+    Este arreglo almacena los productos disponibles
+    en el catalogo de la joyeria.
+
+    Estructura de cada producto:
+
+    id: Identificador numerico unico.
+    nombre: Nombre comercial del producto.
+    categoria: anillos, collares, aretes o pulseras.
+    material: oro, plata o acero.
+    precio: Precio numerico en lempiras.
+    imagen: Ruta de la imagen del producto.
+    descripcion: Informacion sobre el producto.
+    destacado: true o false para mostrarlo en inicio.
+
+    Para agregar un producto nuevo se debe asignar
+    un identificador unico y completar todos los campos.
+
+    Este arreglo es utilizado por las paginas de inicio,
+    catalogo, detalle de producto y carrito.
+
+    Los precios e imagenes actuales son provisionales.
+*/
+
 const productos = [
     {
         id: 1,
