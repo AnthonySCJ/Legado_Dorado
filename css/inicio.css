@@ -147,3 +147,84 @@
     color: var(--color-fondo-claro);
     background: linear-gradient(transparent, rgba(58, 46, 42, 0.75));
 }
+
+/* ===== CARRUSEL ===== */
+
+.carrusel {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-arena);
+}
+
+.cinta {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+}
+
+.slide img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-fondo-claro);
+    background-color: rgba(58, 46, 42, 0.55);
+    border: 1px solid rgba(246, 241, 233, 0.5);
+    border-radius: var(--radio);
+    transform: translateY(-50%);
+    transition: background-color var(--transicion);
+}
+
+.carrusel-btn:hover {
+    background-color: var(--color-oro);
+}
+
+.carrusel-btn-anterior {
+    left: 0.75rem;
+}
+
+.carrusel-btn-siguiente {
+    right: 0.75rem;
+}
+
+.carrusel-indicadores {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.indicador {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-fondo-claro);
+    border-radius: 50%;
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.indicador.activo {
+    background-color: var(--color-oro);
+    border-color: var(--color-oro);
+}
