@@ -26,8 +26,6 @@ const NAVBAR_HTML = `
 </header>
 `;
 
-// Los datos de contacto y horario son de prueba; en el commit 23
-// se conectan con CONFIG de utils.js.
 const FOOTER_HTML = `
 <footer class="footer-sitio">
     <div class="container footer-contenido">
@@ -63,6 +61,17 @@ const FOOTER_HTML = `
             </ul>
         </div>
     </div>
+
+    <div class="footer-inferior">
+        <div class="container footer-inferior-contenido">
+            <p class="footer-derechos">© ${new Date().getFullYear()} Legado Dorado. Todos los derechos reservados.</p>
+            <ul class="footer-redes">
+                <li><a href="#" aria-label="Instagram de Legado Dorado">Instagram</a></li>
+                <li><a href="#" aria-label="Facebook de Legado Dorado">Facebook</a></li>
+                <li><a href="#" aria-label="WhatsApp de Legado Dorado">WhatsApp</a></li>
+            </ul>
+        </div>
+    </div>
 </footer>
 `;
 
@@ -82,7 +91,6 @@ function insertarFooter() {
 
 insertarNavbar();
 
-// navbar.js define iniciarNavbar(); se llama después de insertar el HTML
 if (typeof iniciarNavbar === "function") {
     iniciarNavbar();
 }

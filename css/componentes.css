@@ -146,3 +146,107 @@
 .menu a.activo::after {
     transform: scaleX(1);
 }
+
+/* ===== FOOTER ===== */
+
+.footer-sitio {
+    margin-top: var(--espacio-5);
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.footer-contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-4);
+    padding-top: var(--espacio-5);
+    padding-bottom: var(--espacio-5);
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: var(--espacio-2);
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.footer-logo em {
+    font-style: italic;
+    color: var(--color-oro);
+}
+
+.footer-marca p {
+    max-width: 320px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.footer-columna h4 {
+    margin-bottom: var(--espacio-2);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+}
+
+.footer-columna li {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.footer-columna a {
+    transition: color var(--transicion);
+}
+
+.footer-columna a:hover,
+.footer-redes a:hover {
+    color: var(--color-oro);
+}
+
+
+.footer-inferior {
+    border-top: 1px solid var(--color-texto-suave);
+}
+
+.footer-inferior-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    padding-top: var(--espacio-3);
+    padding-bottom: var(--espacio-3);
+    font-size: 0.8rem;
+}
+
+.footer-derechos {
+    margin: 0;
+    opacity: 0.8;
+}
+
+.footer-redes {
+    display: flex;
+    gap: var(--espacio-3);
+}
+
+.footer-redes a {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color var(--transicion);
+}
+
+@media (min-width: 1025px) {
+    .footer-contenido {
+        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+        gap: var(--espacio-5);
+    }
+
+    .footer-inferior-contenido {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
