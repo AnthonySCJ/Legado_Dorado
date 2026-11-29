@@ -1,6 +1,7 @@
 
 const contenedor = document.getElementById("lista-productos");
 const totalResultados = document.getElementById("total-resultados");
+const filtroCategoria = document.getElementById("filtro-categoria");
 
 function mostrarProductos(lista) {
     contenedor.innerHTML = lista.map(producto => `
@@ -42,5 +43,20 @@ function mostrarProductos(lista) {
     totalResultados.textContent = `${lista.length} productos encontrados`;
 }
 
-mostrarProductos(productos);
+function aplicarFiltros() {
+    let resultado = [...productos];
 
+    const categoria = filtroCategoria.value;
+
+    if (categoria !== "") {
+        resultado = resultado.filter(producto =>
+            producto.categoria === categoria
+        );
+    }
+
+    mostrarProductos(resultado);
+}
+
+filtroCategoria.addEventListener("change", aplicarFiltros);
+
+mostrarProductos(productos);
