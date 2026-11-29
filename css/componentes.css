@@ -44,3 +44,30 @@
     text-transform: uppercase;
     color: var(--color-texto);
 }
+
+.menu a {
+    position: relative;
+    padding: 0.4rem 0;
+    transition: color var(--transicion);
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-oro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicion);
+}
+
+.menu a:hover {
+    color: var(--color-oro);
+}
+
+.menu a:hover::after {
+    transform: scaleX(1);
+}
