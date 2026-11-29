@@ -21,3 +21,19 @@ function precioEnTexto(valor) {
         maximumFractionDigits: 2
     });
 }
+
+/* Tarjeta temporal: solo se usa si utils.js todavía no tiene crearTarjetaProducto. */
+function tarjetaRespaldo(p) {
+    var enlace = "producto.html?id=" + p.id;
+    return '<article class="tarjeta-producto">' +
+        '<a class="tarjeta-imagen" href="' + enlace + '">' +
+        '<img src="' + p.imagen + '" alt="' + p.nombre + '" loading="lazy" />' +
+        '</a>' +
+        '<div class="tarjeta-cuerpo">' +
+        '<p class="tarjeta-categoria">' + p.categoria + '</p>' +
+        '<h3 class="tarjeta-nombre"><a href="' + enlace + '">' + p.nombre + '</a></h3>' +
+        '<p class="tarjeta-precio">' + precioEnTexto(p.precio) + '</p>' +
+        '<a class="btn btn-outline btn-sm" href="' + enlace + '">Ver detalle</a>' +
+        '</div>' +
+        '</article>';
+}
