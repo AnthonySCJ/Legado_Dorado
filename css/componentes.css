@@ -136,3 +136,13 @@
         padding: 1rem 0;
     }
 }
+
+/* ===== ENLACE ACTIVO ===== */
+
+.menu a.activo {
+    color: var(--color-oro);
+}
+
+.menu a.activo::after {
+    transform: scaleX(1);
+}
