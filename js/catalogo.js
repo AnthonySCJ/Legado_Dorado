@@ -6,6 +6,7 @@ const filtroMaterial = document.getElementById("filtro-material");
 const precioMin = document.getElementById("precio-min");
 const precioMax = document.getElementById("precio-max");
 const buscador = document.getElementById("buscador");
+const orden = document.getElementById("orden");
 
 function mostrarProductos(lista) {
     contenedor.innerHTML = lista.map(producto => `
@@ -52,6 +53,29 @@ function normalizarTexto(texto) {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
+}
+
+function ordenarProductos(lista) {
+    switch (orden.value) {
+        case "precio-asc":
+            return lista.sort((a, b) => a.precio - b.precio);
+
+        case "precio-desc":
+            return lista.sort((a, b) => b.precio - a.precio);
+
+        case "nombre":
+            return lista.sort((a, b) =>
+                a.nombre.localeCompare(b.nombre, "es")
+            );
+
+        case "nombre-desc":
+            return lista.sort((a, b) =>
+                b.nombre.localeCompare(a.nombre, "es")
+            );
+
+        default:
+            return lista;
+    }
 }
 
 function aplicarFiltros() {
@@ -112,6 +136,8 @@ function aplicarFiltros() {
         );
     }
 
+    resultado = ordenarProductos(resultado);
+
     mostrarProductos(resultado);
 }
 
@@ -120,6 +146,6 @@ filtroMaterial.addEventListener("change", aplicarFiltros);
 precioMin.addEventListener("input", aplicarFiltros);
 precioMax.addEventListener("input", aplicarFiltros);
 buscador.addEventListener("input", aplicarFiltros);
+orden.addEventListener("change", aplicarFiltros);
 
 mostrarProductos(productos);
-
