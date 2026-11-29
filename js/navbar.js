@@ -2,6 +2,20 @@
 // Dueño: Ernesto
 // Comportamiento del menú del navbar.
 
+function marcarPaginaActiva() {
+    let pagina = document.body.dataset.pagina;
+
+    if (pagina === "producto") {
+        pagina = "catalogo";
+    }
+
+    const enlace = document.querySelector(`.menu a[data-pagina="${pagina}"]`);
+    if (enlace) {
+        enlace.classList.add("activo");
+        enlace.setAttribute("aria-current", "page");
+    }
+}
+
 function iniciarNavbar() {
     const boton = document.querySelector(".btn-menu");
     const menu = document.getElementById("menu-principal");
@@ -20,8 +34,9 @@ function iniciarNavbar() {
         boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
     });
 
-    // Al tocar cualquier enlace del menú, se cierra
     menu.querySelectorAll("a").forEach((enlace) => {
         enlace.addEventListener("click", cerrarMenu);
     });
+
+    marcarPaginaActiva();
 }
