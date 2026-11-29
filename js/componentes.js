@@ -34,3 +34,7 @@ function insertarNavbar() {
 }
 
 insertarNavbar();
+
+if (typeof iniciarNavbar === "function") {
+    iniciarNavbar();
+}
