@@ -7,7 +7,7 @@ const NAVBAR_HTML = `
     <div class="container navbar-contenido">
         <a href="index.html" class="navbar-logo">Legado <em>Dorado</em></a>
 
-        <nav class="menu" aria-label="Navegación principal">
+        <nav class="menu" id="menu-principal" aria-label="Navegación principal">
             <ul>
                 <li><a href="index.html" data-pagina="inicio">Inicio</a></li>
                 <li><a href="catalogo.html" data-pagina="catalogo">Catálogo</a></li>
@@ -16,6 +16,12 @@ const NAVBAR_HTML = `
                 <li><a href="carrito.html" data-pagina="carrito">Carrito</a></li>
             </ul>
         </nav>
+
+        <button class="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </div>
 </header>
 `;

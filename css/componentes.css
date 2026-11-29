@@ -71,3 +71,25 @@
 .menu a:hover::after {
     transform: scaleX(1);
 }
+
+/* ===== BOTÓN HAMBURGUESA ===== */
+
+.btn-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.btn-menu span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-texto);
+}
