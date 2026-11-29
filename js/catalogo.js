@@ -42,6 +42,12 @@ function mostrarProductos(lista) {
                     Ver detalle
                 </a>
 
+                <button type="button"
+                        class="btn btn-agregar"
+                        data-id="${producto.id}">
+                    Agregar al carrito
+                </button>
+
             </div>
 
         </article>
@@ -52,6 +58,29 @@ function mostrarProductos(lista) {
         : `${lista.length} productos encontrados`;
 
     sinResultados.classList.toggle("oculto", lista.length !== 0);
+}
+
+function agregarProducto(id, boton) {
+    if (typeof agregarAlCarrito !== "function") {
+        alert("El carrito todavía no está disponible.");
+        return;
+    }
+
+    try {
+        agregarAlCarrito(id, 1);
+
+        boton.textContent = "Agregado al carrito";
+        boton.disabled = true;
+
+        setTimeout(() => {
+            boton.textContent = "Agregar al carrito";
+            boton.disabled = false;
+        }, 1200);
+
+    } catch (error) {
+        console.error(error);
+        alert("No se pudo agregar el producto al carrito.");
+    }
 }
 
 function normalizarTexto(texto) {
@@ -161,6 +190,15 @@ function limpiarFiltros() {
     aplicarFiltros();
 }
 
+contenedor.addEventListener("click", evento => {
+    const boton = evento.target.closest(".btn-agregar");
+
+    if (boton) {
+        const id = Number(boton.dataset.id);
+        agregarProducto(id, boton);
+    }
+});
+
 filtroCategoria.addEventListener("change", aplicarFiltros);
 filtroMaterial.addEventListener("change", aplicarFiltros);
 precioMin.addEventListener("input", aplicarFiltros);
@@ -170,4 +208,3 @@ orden.addEventListener("change", aplicarFiltros);
 btnLimpiar.addEventListener("click", limpiarFiltros);
 
 mostrarProductos(productos);
-
