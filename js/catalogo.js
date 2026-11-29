@@ -2,6 +2,7 @@
 const contenedor = document.getElementById("lista-productos");
 const totalResultados = document.getElementById("total-resultados");
 const filtroCategoria = document.getElementById("filtro-categoria");
+const filtroMaterial = document.getElementById("filtro-material");
 
 function mostrarProductos(lista) {
     contenedor.innerHTML = lista.map(producto => `
@@ -47,6 +48,7 @@ function aplicarFiltros() {
     let resultado = [...productos];
 
     const categoria = filtroCategoria.value;
+    const material = filtroMaterial.value;
 
     if (categoria !== "") {
         resultado = resultado.filter(producto =>
@@ -54,9 +56,18 @@ function aplicarFiltros() {
         );
     }
 
+    if (material !== "") {
+        resultado = resultado.filter(producto =>
+            producto.material === material
+        );
+    }
+
     mostrarProductos(resultado);
 }
 
 filtroCategoria.addEventListener("change", aplicarFiltros);
+filtroMaterial.addEventListener("change", aplicarFiltros);
 
 mostrarProductos(productos);
+
+
