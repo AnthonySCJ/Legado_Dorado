@@ -8,9 +8,20 @@ function iniciarNavbar() {
 
     if (!boton || !menu) return;
 
+    function cerrarMenu() {
+        menu.classList.remove("abierto");
+        boton.setAttribute("aria-expanded", "false");
+        boton.setAttribute("aria-label", "Abrir menú");
+    }
+
     boton.addEventListener("click", () => {
         const abierto = menu.classList.toggle("abierto");
         boton.setAttribute("aria-expanded", abierto);
         boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    });
+
+    // Al tocar cualquier enlace del menú, se cierra
+    menu.querySelectorAll("a").forEach((enlace) => {
+        enlace.addEventListener("click", cerrarMenu);
     });
 }
