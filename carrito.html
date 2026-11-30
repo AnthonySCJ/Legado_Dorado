@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Carrito | Joyería</title>
-    <meta name="description" content="Tu pedido para cotizar por WhatsApp." />
+    <title>Carrito | Legado Dorado</title>
+    <meta name="description" content="Revisa tu pedido en Legado Dorado y envíalo por WhatsApp para recibir tu cotización." />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/grid.css" />
     <link rel="stylesheet" href="css/componentes.css" />
@@ -28,18 +28,21 @@
                 </div>
 
                 <div id="carrito-contenido">
-                    <table class="tabla-carrito">
-                        <thead>
-                            <tr>
-                                <th>Producto</th>
-                                <th>Precio</th>
-                                <th>Cantidad</th>
-                                <th>Subtotal</th>
-                                <th><span class="sr-only">Quitar</span></th>
-                            </tr>
-                        </thead>                        
-                        <tbody id="carrito-items"></tbody>
-                    </table>
+                    <div class="tabla-responsive">
+                        <table class="tabla-carrito">
+                            <caption class="sr-only">Productos en tu carrito</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Precio</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Subtotal</th>
+                                    <th scope="col"><span class="sr-only">Quitar</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="carrito-items"></tbody>
+                        </table>
+                    </div>
 
                     <div class="carrito-resumen">
                         <p>Total: <strong id="carrito-total" class="carrito-total">L 0.00</strong></p>
@@ -54,10 +57,9 @@
         </section>
 
     </main>
-        
+
     <div id="footer"></div>
 
-    
     <script src="js/utils.js"></script>
     <script src="js/productos.js"></script>
     <script src="js/carrito.js"></script>
