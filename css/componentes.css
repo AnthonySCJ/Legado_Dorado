@@ -1,0 +1,252 @@
+/* css/componentes.css
+   Dueño: Ernesto
+   Estilos del navbar, footer y botones flotantes. */
+
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.navbar-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    min-height: 76px;
+}
+
+.navbar-logo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.7rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-texto);
+}
+
+.navbar-logo em {
+    font-style: italic;
+    color: var(--color-oro);
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-4);
+}
+
+.menu a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-texto);
+}
+
+.menu a {
+    position: relative;
+    padding: 0.4rem 0;
+    transition: color var(--transicion);
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-oro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicion);
+}
+
+.menu a:hover {
+    color: var(--color-oro);
+}
+
+.menu a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ===== BOTÓN HAMBURGUESA ===== */
+
+.btn-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.btn-menu span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-texto);
+}
+
+/* ===== MENÚ RESPONSIVE ===== */
+
+.navbar {
+    position: relative;
+}
+
+@media (max-width: 1024px) {
+    .btn-menu {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background-color: var(--color-fondo);
+        border-bottom: 1px solid var(--color-borde);
+    }
+
+    .menu.abierto {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: var(--espacio-1) var(--espacio-2);
+    }
+
+    .menu li + li {
+        border-top: 1px solid var(--color-borde);
+    }
+
+    .menu a {
+        display: block;
+        padding: 1rem 0;
+    }
+}
+
+/* ===== ENLACE ACTIVO ===== */
+
+.menu a.activo {
+    color: var(--color-oro);
+}
+
+.menu a.activo::after {
+    transform: scaleX(1);
+}
+
+/* ===== FOOTER ===== */
+
+.footer-sitio {
+    margin-top: var(--espacio-5);
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.footer-contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-4);
+    padding-top: var(--espacio-5);
+    padding-bottom: var(--espacio-5);
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: var(--espacio-2);
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.footer-logo em {
+    font-style: italic;
+    color: var(--color-oro);
+}
+
+.footer-marca p {
+    max-width: 320px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.footer-columna h4 {
+    margin-bottom: var(--espacio-2);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+}
+
+.footer-columna li {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.footer-columna a {
+    transition: color var(--transicion);
+}
+
+.footer-columna a:hover,
+.footer-redes a:hover {
+    color: var(--color-oro);
+}
+
+
+.footer-inferior {
+    border-top: 1px solid var(--color-texto-suave);
+}
+
+.footer-inferior-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    padding-top: var(--espacio-3);
+    padding-bottom: var(--espacio-3);
+    font-size: 0.8rem;
+}
+
+.footer-derechos {
+    margin: 0;
+    opacity: 0.8;
+}
+
+.footer-redes {
+    display: flex;
+    gap: var(--espacio-3);
+}
+
+.footer-redes a {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color var(--transicion);
+}
+
+@media (min-width: 1025px) {
+    .footer-contenido {
+        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+        gap: var(--espacio-5);
+    }
+
+    .footer-inferior-contenido {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}

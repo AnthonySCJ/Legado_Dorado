@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto | Legado Dorado</title>
+    <meta name="description" content="Ponte en contacto con Legado Dorado." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/grid.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+    <link rel="stylesheet" href="css/contacto.css" />
+</head>
+<body data-pagina="contacto">
+
+    <div id="navbar"></div>
+
+    <main>
+
+        <header class="seccion" id="encabezado-contacto">
+            <div class="container">
+                <p class="eyebrow">Contacto</p>
+                <h1>Hablemos</h1>
+                <p>Cuéntanos cómo podemos acompañarte en la elección de una pieza especial.</p>
+            </div>
+        </header>
+
+        <section class="seccion" id="contacto-formulario">
+            <div class="container contacto-layout">
+
+                <form id="form-contacto" class="form-contacto" aria-label="Formulario de contacto" novalidate>
+                    <div class="campo">
+                        <label for="nombre-completo">Nombre completo</label>
+                        <input type="text" id="nombre-completo" name="nombre-completo" autocomplete="name" aria-describedby="error-nombre-completo" aria-invalid="false" required />
+                        <span id="error-nombre-completo" class="mensaje-error oculto" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo-electronico">Correo electrónico</label>
+                        <input type="email" id="correo-electronico" name="correo-electronico" autocomplete="email" aria-describedby="error-correo-electronico" aria-invalid="false" required />
+                        <span id="error-correo-electronico" class="mensaje-error oculto" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" aria-describedby="error-telefono" aria-invalid="false" required />
+                        <span id="error-telefono" class="mensaje-error oculto" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" aria-describedby="error-mensaje" aria-invalid="false" required></textarea>
+                        <span id="error-mensaje" class="mensaje-error oculto" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                    <p id="mensaje-exito" class="mensaje-exito oculto" role="status" aria-live="polite"></p>
+                </form>
+
+                <aside class="contacto-informacion" aria-label="Información de contacto">
+                    <section id="informacion-contacto" class="bloque-contacto">
+                        <h2>Información de contacto</h2>
+                        <p class="nombre-comercial"><span class="icono-contacto" aria-hidden="true">◆</span>Legado Dorado</p>
+                        <p><span class="icono-contacto" aria-hidden="true">⌖</span><span>Pendiente de confirmación: dirección de la joyería.</span></p>
+                        <p><span class="icono-contacto" aria-hidden="true">☎</span><span>Teléfono pendiente de confirmación.</span></p>
+                        <p><span class="icono-contacto" aria-hidden="true">✉</span><span>Pendiente de confirmación: correo electrónico.</span></p>
+                    </section>
+
+                    <section id="horarios-contacto" class="bloque-contacto">
+                        <h2>Horarios de atención</h2>
+                        <p><span class="icono-contacto" aria-hidden="true">◷</span>Lunes a viernes: 9:00 a.m. – 6:00 p.m.</p>
+                        <p><span class="icono-contacto" aria-hidden="true">◷</span>Sábados: 9:00 a.m. – 1:00 p.m.</p>
+                        <p><span class="icono-contacto" aria-hidden="true">◷</span>Domingos: cerrado.</p>
+                    </section>
+
+                    <section id="mapa-contacto" class="bloque-mapa">
+                        <h2>Nuestra ubicación</h2>
+                        <p>Consulta la referencia general de Honduras. La ubicación exacta de la tienda está pendiente de confirmación.</p>
+                        <div class="mapa-marco">
+                            <iframe
+                                src="https://www.google.com/maps?q=Honduras&output=embed"
+                                title="Mapa general de Honduras, ubicación exacta de Legado Dorado pendiente de confirmación"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </section>
+                    <section id="redes-contacto" class="bloque-redes" aria-labelledby="titulo-redes">
+                        <h2 id="titulo-redes">Síguenos en nuestras redes</h2>
+                        <p>Encuentra próximamente a Legado Dorado en sus canales oficiales.</p>
+                        <ul class="redes-lista">
+                            <li>
+                                <span class="red-social red-social-pendiente">
+                                    <svg class="icono-red-social" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                        <circle cx="12" cy="12" r="4"></circle>
+                                        <circle cx="17.5" cy="6.5" r="1"></circle>
+                                    </svg>
+                                    <span>Instagram <small>Pendiente de confirmación</small></span>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="red-social red-social-pendiente">
+                                    <svg class="icono-red-social" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M14 21v-8h3l.5-3H14V8.5c0-1 .3-1.5 1.7-1.5H18V4.2c-.5-.1-1.3-.2-2.3-.2C13 4 11 5.7 11 8.8V10H8v3h3v8"></path>
+                                    </svg>
+                                    <span>Facebook <small>Pendiente de confirmación</small></span>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="red-social red-social-pendiente">
+                                    <svg class="icono-red-social" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"></path>
+                                        <path d="M9 8.5c.3-.3.7-.2.9.1l.8 1.2c.2.3.2.6 0 .8l-.5.6c.6 1.2 1.4 1.9 2.7 2.5l.5-.6c.2-.2.5-.3.8-.1l1.3.7c.3.2.4.6.2.9l-.4.5c-.4.6-1.1.8-1.8.6-2.8-.8-4.9-2.8-5.8-5.5-.2-.7 0-1.4.5-1.7l.8-.5Z"></path>
+                                    </svg>
+                                    <span>WhatsApp <small>Pendiente de confirmación</small></span>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/componentes.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

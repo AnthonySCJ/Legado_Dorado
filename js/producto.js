@@ -2,13 +2,22 @@
 
 const idProducto = Number(obtenerParametroURL("id"));
 const producto = buscarProductoPorId(idProducto);
-const contenedor = document.getElementById("producto-detalle");
+
+const seccionDetalle = document.getElementById("detalle-producto");
+const seccionNoEncontrado = document.getElementById("producto-no-encontrado");
 
 if (!producto) {
-    contenedor.innerHTML = "<p>Producto no encontrado.</p>";
+    // Producto inexistente: se oculta el detalle y se muestra el aviso
+    seccionDetalle.classList.add("oculto");
+    seccionNoEncontrado.classList.remove("oculto");
 } else {
-    contenedor.innerHTML = `
-        <h1>${producto.nombre}</h1>
-        <p>${formatoPrecio(producto.precio)}</p>`;
+    document.getElementById("producto-categoria").textContent = capitalizar(producto.categoria);
+    document.getElementById("producto-nombre").textContent = producto.nombre;
+    document.getElementById("producto-precio").textContent = formatoPrecio(producto.precio);
+    document.getElementById("producto-descripcion").textContent = producto.descripcion;
+
+    const imagenPrincipal = document.getElementById("imagen-principal");
+    imagenPrincipal.src = producto.imagen;
+    imagenPrincipal.alt = producto.nombre;
 }
 
