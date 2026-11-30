@@ -1,7 +1,3 @@
-// js/navbar.js
-// Dueño: Ernesto
-// Comportamiento del menú del navbar.
-
 function marcarPaginaActiva() {
     let pagina = document.body.dataset.pagina;
 
@@ -16,9 +12,31 @@ function marcarPaginaActiva() {
     }
 }
 
+function actualizarContadorCarrito() {
+    const contador = document.getElementById("carrito-contador");
+    if (!contador || typeof totalArticulos !== "function") return;
+
+    const total = totalArticulos();
+    contador.textContent = total;
+    contador.classList.toggle("oculto", total === 0);
+
+    const enlace = contador.closest("a");
+    if (enlace) {
+        if (total > 0) {
+            enlace.setAttribute("aria-label", `Carrito, ${total} ${total === 1 ? "artículo" : "artículos"}`);
+        } else {
+            enlace.removeAttribute("aria-label");
+        }
+    }
+}
+
 function iniciarNavbar() {
     const boton = document.querySelector(".btn-menu");
     const menu = document.getElementById("menu-principal");
+
+   
+    actualizarContadorCarrito();
+    document.addEventListener("carrito:actualizado", actualizarContadorCarrito);
 
     if (!boton || !menu) return;
 
