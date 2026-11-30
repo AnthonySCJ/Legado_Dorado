@@ -1,0 +1,30 @@
+/* Dueño: Raúl · Estilos de producto.html (móvil primero) */
+
+.producto-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.galeria-principal {
+    width: 100%;
+    max-width: 100%;
+}
+
+.producto-info {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+}
+
+.selector-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .producto-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
