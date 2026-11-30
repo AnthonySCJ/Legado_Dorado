@@ -1,0 +1,12 @@
+/* Dueño: Raúl · Estilos de producto.html (móvil primero) */
+
+#producto-detalle {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    #producto-detalle {
+        grid-template-columns: 1fr 1fr;
+    }
+}
