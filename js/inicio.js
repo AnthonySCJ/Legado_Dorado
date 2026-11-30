@@ -55,6 +55,10 @@ function mostrarDestacados() {
     contenedor.innerHTML = destacados.map(function (p) {
         return crearTarjeta(p);
     }).join("");
+
+    if (typeof activarBotonesAgregar === "function") {
+        activarBotonesAgregar(contenedor);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", mostrarDestacados);
