@@ -37,3 +37,24 @@ function tarjetaRespaldo(p) {
         '</div>' +
         '</article>';
 }
+
+/* Pinta los destacados (máximo 6) dentro de #lista-destacados. */
+function mostrarDestacados() {
+    var contenedor = document.getElementById("lista-destacados");
+    if (!contenedor) {
+        return;
+    }
+
+    var destacados = obtenerDestacados(6);
+    if (destacados.length === 0) {
+        contenedor.innerHTML = '<p class="texto-centro">Pronto tendremos piezas destacadas.</p>';
+        return;
+    }
+
+    var crearTarjeta = typeof crearTarjetaProducto === "function" ? crearTarjetaProducto : tarjetaRespaldo;
+    contenedor.innerHTML = destacados.map(function (p) {
+        return crearTarjeta(p);
+    }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", mostrarDestacados);
