@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contacto | Joyería</title>
-    <meta name="description" content="Escríbenos o visítanos. Estamos para ayudarte." />
+    <title>Contacto | Legado Dorado</title>
+    <meta name="description" content="Ponte en contacto con Legado Dorado." />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/grid.css" />
     <link rel="stylesheet" href="css/componentes.css" />
@@ -16,64 +16,52 @@
 
     <main>
 
-        <section class="seccion">
+        <header class="seccion" id="encabezado-contacto">
             <div class="container">
                 <p class="eyebrow">Contacto</p>
-                <h1>Hablemos de tu <em class="resaltado">próxima pieza</em></h1>
-                <p>Escríbenos y te responderemos lo antes posible.</p>
+                <h1>Hablemos</h1>
+                <p>Cuéntanos cómo podemos acompañarte en la elección de una pieza especial.</p>
             </div>
-        </section>
+        </header>
 
-        <section class="seccion" style="padding-top: 0;">
+        <section class="seccion" id="contacto-formulario">
             <div class="container contacto-layout">
 
-                <form id="form-contacto" class="form-contacto" novalidate>
+                <form id="form-contacto" class="form-contacto">
                     <div class="campo">
-                        <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" />
+                        <label for="nombre-completo">Nombre completo</label>
+                        <input type="text" id="nombre-completo" name="nombre-completo" autocomplete="name" aria-describedby="error-nombre-completo" required />
+                        <span id="error-nombre-completo" class="mensaje-error oculto" aria-live="polite"></span>
                     </div>
 
                     <div class="campo">
-                        <label for="correo">Correo electrónico</label>
-                        <input type="email" id="correo" name="correo" required placeholder="tucorreo@ejemplo.com" />
+                        <label for="correo-electronico">Correo electrónico</label>
+                        <input type="email" id="correo-electronico" name="correo-electronico" autocomplete="email" aria-describedby="error-correo-electronico" required />
+                        <span id="error-correo-electronico" class="mensaje-error oculto" aria-live="polite"></span>
                     </div>
 
                     <div class="campo">
                         <label for="telefono">Teléfono</label>
-                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{8}"
-                               data-error="Escribe 8 dígitos, sin guiones" placeholder="99999999" />
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" aria-describedby="error-telefono" required />
+                        <span id="error-telefono" class="mensaje-error oculto" aria-live="polite"></span>
                     </div>
 
                     <div class="campo">
                         <label for="mensaje">Mensaje</label>
-                        <textarea id="mensaje" name="mensaje" required minlength="10" placeholder="¿En qué te podemos ayudar?"></textarea>
+                        <textarea id="mensaje" name="mensaje" aria-describedby="error-mensaje" required></textarea>
+                        <span id="error-mensaje" class="mensaje-error oculto" aria-live="polite"></span>
                     </div>
 
                     <button type="submit" class="btn btn-primary">Enviar mensaje</button>
-
-
-                    <p id="mensaje-exito" class="mensaje-exito oculto">¡Gracias! Recibimos tu mensaje.</p>
+                    <p id="mensaje-exito" class="mensaje-exito oculto" role="status" aria-live="polite"></p>
                 </form>
 
-                <div class="contacto-datos">
-                    <div class="contacto-dato"><h3>Dirección</h3><p>[Dirección de la joyería]</p></div>
-                    <div class="contacto-dato"><h3>Teléfono</h3><p>+504 0000-0000</p></div>
-                    <div class="contacto-dato"><h3>Correo</h3><p>contacto@ejemplo.com</p></div>
-                    <div class="contacto-dato horarios"><h3>Horario</h3><p>Lunes a sábado, 9:00 a.m. a 6:00 p.m.</p></div>
-                    <div class="redes">
-                        <a href="#">Instagram</a> · <a href="#">Facebook</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="seccion fondo-claro" id="mapa-seccion">
-            <div class="container">
-                <div class="mapa">
-
-                    <p class="texto-centro">[Aquí va el mapa]</p>
-                </div>
+                <aside class="contacto-informacion" aria-label="Información de contacto pendiente">
+                    <div id="informacion-contacto"></div>
+                    <div id="horarios-contacto"></div>
+                    <div id="mapa-contacto"></div>
+                    <div id="redes-contacto"></div>
+                </aside>
             </div>
         </section>
 
