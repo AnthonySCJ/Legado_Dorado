@@ -12,3 +12,10 @@
 #form-contacto .campo:not(.error) textarea[aria-invalid="false"] {
     border-color: var(--color-borde);
 }
+
+#form-contacto .mensaje-exito {
+    margin: var(--espacio-3) 0 0;
+    padding: var(--espacio-2) var(--espacio-3);
+    color: var(--color-exito);
+    border-left: 1px solid var(--color-exito);
+}

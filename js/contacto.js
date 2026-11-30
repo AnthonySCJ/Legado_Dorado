@@ -1,4 +1,5 @@
 const formularioContacto = document.getElementById("form-contacto");
+const mensajeExito = document.getElementById("mensaje-exito");
 
 const camposContacto = {
     nombre: document.getElementById("nombre-completo"),
@@ -79,6 +80,20 @@ const validadoresContacto = {
 
 const camposUsados = new Set();
 
+function ocultarMensajeExito() {
+    if (!mensajeExito) return;
+
+    mensajeExito.textContent = "";
+    mensajeExito.classList.add("oculto");
+}
+
+function mostrarMensajeExito() {
+    if (!mensajeExito) return;
+
+    mensajeExito.textContent = "¡Gracias! Tus datos se han validado correctamente";
+    mensajeExito.classList.remove("oculto");
+}
+
 function validarCampo(nombre) {
     const campo = camposContacto[nombre];
 
@@ -97,6 +112,7 @@ function validarCampo(nombre) {
 
 Object.entries(camposContacto).forEach(([nombre, campo]) => {
     campo.addEventListener("input", () => {
+        ocultarMensajeExito();
         camposUsados.add(campo.id);
         validarCampo(nombre);
     });
@@ -110,6 +126,7 @@ Object.entries(camposContacto).forEach(([nombre, campo]) => {
 if (formularioContacto) {
     formularioContacto.addEventListener("submit", (evento) => {
         evento.preventDefault();
+        ocultarMensajeExito();
 
         let primerCampoInvalido = null;
 
@@ -118,6 +135,14 @@ if (formularioContacto) {
             if (!validarCampo(nombre)) primerCampoInvalido ??= campo;
         });
 
-        primerCampoInvalido?.focus();
+        if (primerCampoInvalido) {
+            primerCampoInvalido.focus();
+            return;
+        }
+
+        formularioContacto.reset();
+        camposUsados.clear();
+        Object.values(camposContacto).forEach(limpiarError);
+        mostrarMensajeExito();
     });
 }
