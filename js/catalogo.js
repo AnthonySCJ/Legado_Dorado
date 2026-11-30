@@ -1,211 +1,122 @@
+// Dueño: Kevin · Catálogo: filtros, búsqueda y orden.
 
-const contenedor = document.getElementById("lista-productos");
-const totalResultados = document.getElementById("total-resultados");
-const filtroCategoria = document.getElementById("filtro-categoria");
-const filtroMaterial = document.getElementById("filtro-material");
-const precioMin = document.getElementById("precio-min");
-const precioMax = document.getElementById("precio-max");
-const buscador = document.getElementById("buscador");
-const orden = document.getElementById("orden");
-const sinResultados = document.getElementById("sin-resultados");
-const btnLimpiar = document.getElementById("btn-limpiar");
+(function () {
+    "use strict";
 
-function mostrarProductos(lista) {
-    contenedor.innerHTML = lista.map(producto => `
-        <article class="tarjeta tarjeta-producto">
+    const contenedor = document.getElementById("lista-productos");
+    const totalResultados = document.getElementById("total-resultados");
+    const filtroCategoria = document.getElementById("filtro-categoria");
+    const filtroMaterial = document.getElementById("filtro-material");
+    const precioMin = document.getElementById("precio-min");
+    const precioMax = document.getElementById("precio-max");
+    const errorPrecio = document.getElementById("error-precio");
+    const buscador = document.getElementById("buscador");
+    const orden = document.getElementById("orden");
+    const sinResultados = document.getElementById("sin-resultados");
+    const btnLimpiar = document.getElementById("btn-limpiar");
 
-            <img src="${producto.imagen || 'img/placeholder.svg'}"
-                alt="${producto.nombre}"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='img/placeholder.svg';">
+    if (!contenedor) return;
 
-            <div class="tarjeta-contenido">
+    /* ---------- Pintar ---------- */
 
-                <span class="producto-material">
-                    ${producto.material}
-                </span>
+    function mostrarProductos(lista) {
+        contenedor.innerHTML = lista.map(crearTarjetaProducto).join("");
 
-                <h3>${producto.nombre}</h3>
+        totalResultados.textContent = lista.length === 1
+            ? "1 producto encontrado"
+            : `${lista.length} productos encontrados`;
 
-                <p class="producto-descripcion">
-                    ${producto.descripcion}
-                </p>
-
-                <p class="producto-precio">
-                    ${producto.precio.toLocaleString("es-HN", {
-                        style: "currency",
-                        currency: "HNL"
-                    })}
-                </p>
-
-                <a href="producto.html?id=${producto.id}"
-                   class="btn btn-outline">
-                    Ver detalle
-                </a>
-
-                <button type="button"
-                        class="btn btn-agregar"
-                        data-id="${producto.id}">
-                    Agregar al carrito
-                </button>
-
-            </div>
-
-        </article>
-    `).join("");
-
-    totalResultados.textContent = lista.length === 1
-        ? "1 producto encontrado"
-        : `${lista.length} productos encontrados`;
-
-    sinResultados.classList.toggle("oculto", lista.length !== 0);
-}
-
-function agregarProducto(id, boton) {
-    if (typeof agregarAlCarrito !== "function") {
-        alert("El carrito todavía no está disponible.");
-        return;
+        sinResultados.classList.toggle("oculto", lista.length !== 0);
     }
 
-    try {
-        agregarAlCarrito(id, 1);
+    /* ---------- Validación del rango de precio ---------- */
 
-        boton.textContent = "Agregado al carrito";
-        boton.disabled = true;
-
-        setTimeout(() => {
-            boton.textContent = "Agregar al carrito";
-            boton.disabled = false;
-        }, 1200);
-
-    } catch (error) {
-        console.error(error);
-        alert("No se pudo agregar el producto al carrito.");
+    function mostrarErrorPrecio(mensaje) {
+        errorPrecio.textContent = mensaje;
+        errorPrecio.classList.toggle("oculto", mensaje === "");
+        [precioMin, precioMax].forEach((campo) => {
+            campo.setAttribute("aria-invalid", String(mensaje !== ""));
+        });
     }
-}
 
-function normalizarTexto(texto) {
-    return texto.toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-}
+    /* Devuelve { minimo, maximo } o null si el rango no es válido (y muestra el motivo). */
+    function leerRangoPrecio() {
+        const minimo = precioMin.value === "" ? 0 : Number(precioMin.value);
+        const maximo = precioMax.value === "" ? Infinity : Number(precioMax.value);
 
-function ordenarProductos(lista) {
-    switch (orden.value) {
-        case "precio-asc":
-            return lista.sort((a, b) => a.precio - b.precio);
+        let mensaje = "";
+        if (Number.isNaN(minimo) || Number.isNaN(maximo)) {
+            mensaje = "Escribe solo números en el rango de precio.";
+        } else if (minimo < 0 || maximo < 0) {
+            mensaje = "El precio no puede ser negativo.";
+        } else if (maximo < minimo) {
+            mensaje = "El precio máximo no puede ser menor al mínimo.";
+        }
 
-        case "precio-desc":
-            return lista.sort((a, b) => b.precio - a.precio);
-
-        case "nombre":
-            return lista.sort((a, b) =>
-                a.nombre.localeCompare(b.nombre, "es")
-            );
-
-        case "nombre-desc":
-            return lista.sort((a, b) =>
-                b.nombre.localeCompare(a.nombre, "es")
-            );
-
-        default:
-            return lista;
+        mostrarErrorPrecio(mensaje);
+        return mensaje ? null : { minimo, maximo };
     }
-}
 
-function aplicarFiltros() {
-    let resultado = [...productos];
+    /* ---------- Orden y filtros ---------- */
 
-    const categoria = filtroCategoria.value;
-    const material = filtroMaterial.value;
-    const busqueda = normalizarTexto(buscador.value);
+    function ordenarProductos(lista) {
+        const copia = [...lista];
+        switch (orden.value) {
+            case "precio-asc":
+                return copia.sort((a, b) => a.precio - b.precio);
+            case "precio-desc":
+                return copia.sort((a, b) => b.precio - a.precio);
+            case "nombre":
+                return copia.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+            case "nombre-desc":
+                return copia.sort((a, b) => b.nombre.localeCompare(a.nombre, "es"));
+            default:
+                return copia;
+        }
+    }
 
-    const minimo = precioMin.value === ""
-        ? 0
-        : Number(precioMin.value);
+    function aplicarFiltros() {
+        const rango = leerRangoPrecio();
+        if (!rango) return; // rango inválido: se muestra el error y no se actualiza la lista
 
-    const maximo = precioMax.value === ""
-        ? Infinity
-        : Number(precioMax.value);
+        const categoria = filtroCategoria.value;
+        const material = filtroMaterial.value;
+        const busqueda = normalizarTexto(buscador.value).trim();
 
-    if (categoria !== "") {
-        resultado = resultado.filter(producto =>
-            producto.categoria === categoria
+        const resultado = productos.filter((p) =>
+            (categoria === "" || p.categoria === categoria) &&
+            (material === "" || p.material === material) &&
+            p.precio >= rango.minimo &&
+            p.precio <= rango.maximo &&
+            (busqueda === "" || normalizarTexto(`${p.nombre} ${p.categoria} ${p.material} ${p.descripcion}`).includes(busqueda))
         );
+
+        mostrarProductos(ordenarProductos(resultado));
     }
 
-    if (material !== "") {
-        resultado = resultado.filter(producto =>
-            producto.material === material
-        );
+    function limpiarFiltros() {
+        [filtroCategoria, filtroMaterial, precioMin, precioMax, buscador, orden].forEach((campo) => {
+            campo.value = "";
+        });
+        aplicarFiltros();
     }
 
-    precioMin.setCustomValidity(
-        minimo < 0 ? "El precio no puede ser negativo." : ""
-    );
+    /* ---------- Eventos ---------- */
 
-    precioMax.setCustomValidity(
-        maximo < minimo
-            ? "El precio máximo no puede ser menor al mínimo."
-            : ""
-    );
+    activarBotonesAgregar(contenedor);
 
-    if (!precioMin.checkValidity()) {
-        precioMin.reportValidity();
-        return;
+    [filtroCategoria, filtroMaterial, orden].forEach((campo) => campo.addEventListener("change", aplicarFiltros));
+    [precioMin, precioMax, buscador].forEach((campo) => campo.addEventListener("input", aplicarFiltros));
+    btnLimpiar.addEventListener("click", limpiarFiltros);
+
+    /* ---------- Inicio ---------- */
+
+    // Los enlaces del inicio mandan catalogo.html?categoria=anillos
+    const categoriaURL = obtenerParametroURL("categoria");
+    if (categoriaURL) {
+        filtroCategoria.value = categoriaURL;
+        if (filtroCategoria.value !== categoriaURL) filtroCategoria.value = ""; // valor desconocido: se ignora
     }
-
-    if (!precioMax.checkValidity()) {
-        precioMax.reportValidity();
-        return;
-    }
-
-    resultado = resultado.filter(producto =>
-        producto.precio >= minimo &&
-        producto.precio <= maximo
-    );
-
-    if (busqueda !== "") {
-        resultado = resultado.filter(producto =>
-            normalizarTexto(producto.nombre).includes(busqueda)
-        );
-    }
-
-    resultado = ordenarProductos(resultado);
-
-    mostrarProductos(resultado);
-}
-
-function limpiarFiltros() {
-    filtroCategoria.value = "";
-    filtroMaterial.value = "";
-    precioMin.value = "";
-    precioMax.value = "";
-    buscador.value = "";
-    orden.value = "";
-
-    precioMin.setCustomValidity("");
-    precioMax.setCustomValidity("");
 
     aplicarFiltros();
-}
-
-contenedor.addEventListener("click", evento => {
-    const boton = evento.target.closest(".btn-agregar");
-
-    if (boton) {
-        const id = Number(boton.dataset.id);
-        agregarProducto(id, boton);
-    }
-});
-
-filtroCategoria.addEventListener("change", aplicarFiltros);
-filtroMaterial.addEventListener("change", aplicarFiltros);
-precioMin.addEventListener("input", aplicarFiltros);
-precioMax.addEventListener("input", aplicarFiltros);
-buscador.addEventListener("input", aplicarFiltros);
-orden.addEventListener("change", aplicarFiltros);
-btnLimpiar.addEventListener("click", limpiarFiltros);
-
-mostrarProductos(productos);
+})();
