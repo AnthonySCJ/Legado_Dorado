@@ -1,0 +1,230 @@
+/* css/inicio.css
+   Dueño: Anthony Sabillón
+   Estilos de la página de inicio (móvil primero). */
+
+/* ===== HERO ===== */
+
+.hero {
+    display: grid;
+    gap: var(--espacio-4);
+}
+
+.hero-descripcion {
+    max-width: 460px;
+    font-size: 1.05rem;
+    color: var(--color-texto-suave);
+}
+
+.hero-botones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    margin-top: var(--espacio-3);
+}
+
+.hero-botones .btn {
+    width: 100%;
+}
+
+.hero-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-2);
+    margin-top: var(--espacio-4);
+    padding-top: var(--espacio-3);
+    border-top: 1px solid var(--color-borde);
+}
+
+.hero-datos li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.hero-datos strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.hero-datos span {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--color-texto-suave);
+}
+
+.hero-imagenes {
+    position: relative;
+    padding-bottom: 3rem;
+}
+
+.hero-img-principal {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background-color: var(--color-arena);
+    border-radius: var(--radio);
+}
+
+.hero-img-secundaria {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0;
+    width: 42%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: var(--color-arena);
+    border: 4px solid var(--color-fondo);
+    border-radius: var(--radio);
+}
+
+.hero-tarjeta {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+    background-color: var(--color-fondo-claro);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    transition: border-color var(--transicion);
+}
+
+.hero-tarjeta strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-texto);
+}
+
+.hero-tarjeta:hover {
+    border-color: var(--color-oro);
+}
+
+/* ===== CATEGORÍAS ===== */
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espacio-2);
+}
+
+.categoria-tarjeta {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--color-arena);
+    border-radius: var(--radio);
+}
+
+.categoria-tarjeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.categoria-tarjeta:hover img {
+    transform: scale(1.05);
+}
+
+.categoria-tarjeta span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.5rem 1rem 0.9rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    color: var(--color-fondo-claro);
+    background: linear-gradient(transparent, rgba(58, 46, 42, 0.75));
+}
+
+/* ===== CARRUSEL ===== */
+
+.carrusel {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-arena);
+}
+
+.cinta {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+}
+
+.slide img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-fondo-claro);
+    background-color: rgba(58, 46, 42, 0.55);
+    border: 1px solid rgba(246, 241, 233, 0.5);
+    border-radius: var(--radio);
+    transform: translateY(-50%);
+    transition: background-color var(--transicion);
+}
+
+.carrusel-btn:hover {
+    background-color: var(--color-oro);
+}
+
+.carrusel-btn-anterior {
+    left: 0.75rem;
+}
+
+.carrusel-btn-siguiente {
+    right: 0.75rem;
+}
+
+.carrusel-indicadores {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.indicador {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-fondo-claro);
+    border-radius: 50%;
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.indicador.activo {
+    background-color: var(--color-oro);
+    border-color: var(--color-oro);
+}

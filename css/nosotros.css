@@ -1,0 +1,249 @@
+/* css/nosotros.css
+   Estilos exclusivos de la página Nosotros. */
+
+/* ===== ENCABEZADO ===== */
+
+#encabezado-nosotros {
+    position: relative;
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+#encabezado-nosotros .container {
+    display: flex;
+    align-items: flex-end;
+    min-height: 220px;
+}
+
+#encabezado-nosotros h1 {
+    position: relative;
+    max-width: 7ch;
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(3.6rem, 15vw, 6rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+
+#encabezado-nosotros h1::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin-top: var(--espacio-3);
+    background-color: var(--color-oro);
+}
+
+/* ===== HISTORIA ===== */
+
+#historia .seccion-cabecera {
+    max-width: 680px;
+}
+
+#historia .seccion-cabecera h2 {
+    max-width: 12ch;
+}
+
+#historia .historia-contenido {
+    display: grid;
+    gap: var(--espacio-4);
+}
+
+#historia .historia-texto,
+#historia .historia-imagen {
+    min-width: 0;
+}
+
+#historia .historia-texto {
+    max-width: 560px;
+}
+
+#historia .historia-texto p {
+    color: var(--color-texto-suave);
+    line-height: 1.85;
+}
+
+#historia .historia-texto p:last-child {
+    margin-bottom: 0;
+}
+
+#historia .historia-imagen {
+    overflow: hidden;
+    background-color: var(--color-arena);
+    border: 1px solid var(--color-borde);
+}
+
+#historia .historia-imagen img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* ===== MISIÓN Y VISIÓN ===== */
+
+#mision .seccion-cabecera,
+#vision .seccion-cabecera {
+    margin-bottom: var(--espacio-3);
+}
+
+#mision .seccion-cabecera h2,
+#vision .seccion-cabecera h2 {
+    margin-bottom: 0;
+}
+
+#mision .mision-contenido,
+#vision .vision-contenido {
+    max-width: 720px;
+    padding-left: var(--espacio-3);
+    border-left: 1px solid var(--color-oro);
+}
+
+#mision .mision-contenido p,
+#vision .vision-contenido p {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+/* ===== VALORES ===== */
+
+#valores .seccion-cabecera {
+    margin-bottom: var(--espacio-4);
+}
+
+#valores .valores-bloques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-3);
+}
+
+#valores .valor {
+    min-width: 0;
+    padding: var(--espacio-3) 0;
+    border-top: 1px solid var(--color-oro);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+#valores .valor h3 {
+    margin-bottom: var(--espacio-1);
+    color: var(--color-texto);
+    font-size: 1.45rem;
+}
+
+#valores .valor p {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+/* ===== GALERÍA ===== */
+
+#galeria .seccion-cabecera p {
+    max-width: 560px;
+    color: var(--color-texto-suave);
+}
+
+#galeria .galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-3);
+}
+
+#galeria .galeria-item {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-arena);
+    border: 1px solid var(--color-borde);
+}
+
+#galeria .galeria-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform var(--transicion);
+}
+
+#galeria .galeria-item:hover img {
+    transform: scale(1.03);
+}
+
+#galeria .galeria-item figcaption {
+    padding: var(--espacio-2) var(--espacio-2) var(--espacio-3);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--color-texto);
+    background-color: var(--color-fondo-claro);
+}
+
+@media (min-width: 768px) {
+    #encabezado-nosotros .container {
+        min-height: 280px;
+    }
+
+    #historia .historia-contenido {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--espacio-5);
+    }
+
+    #historia .historia-imagen {
+        order: 2;
+    }
+
+    #valores .valores-bloques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--espacio-4) var(--espacio-3);
+    }
+
+    #galeria .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1025px) {
+    #encabezado-nosotros .container {
+        min-height: 340px;
+    }
+
+    #historia .historia-contenido {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: var(--espacio-6);
+    }
+
+    #historia .historia-imagen img {
+        aspect-ratio: 5 / 4;
+    }
+
+    #mision .mision-contenido,
+    #vision .vision-contenido {
+        padding-left: var(--espacio-4);
+    }
+
+    #valores .valores-bloques {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--espacio-5) var(--espacio-3);
+    }
+
+    #galeria .galeria {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1328px) {
+    #encabezado-nosotros h1 {
+        font-size: 6.5rem;
+    }
+
+    #historia .historia-contenido {
+        gap: 7rem;
+    }
+
+    #galeria .galeria {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
