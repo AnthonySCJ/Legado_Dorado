@@ -1,0 +1,33 @@
+/* Dueño: Raúl · Estilos de carrito.html (móvil primero) */
+
+
+#carrito-lista {
+    display: grid;
+    gap: 1rem;
+}
+
+#carrito-lista > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-oro);
+    color: var(--color-texto);
+}
+
+/* Mensaje de carrito vacío */
+#carrito-vacio {
+    padding: 2rem 0;
+    text-align: center;
+}
+
+/* Tablet en adelante: filas más espaciadas */
+@media (min-width: 768px) {
+    #carrito-lista > div {
+        flex-wrap: nowrap;
+        padding: 1.25rem 0;
+    }
+}
+
