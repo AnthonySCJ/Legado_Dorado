@@ -109,8 +109,8 @@
     border-color: var(--color-error);
 }
 
-#contacto-formulario .campo:not(.error) input[aria-invalid="false"],
-#contacto-formulario .campo:not(.error) textarea[aria-invalid="false"] {
+#contacto-formulario .campo:not(.error) input[aria-invalid="false"]:not(:focus),
+#contacto-formulario .campo:not(.error) textarea[aria-invalid="false"]:not(:focus) {
     border-color: var(--color-borde);
 }
 
