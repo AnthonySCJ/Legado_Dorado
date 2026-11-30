@@ -1,0 +1,14 @@
+#form-contacto .campo input,
+#form-contacto .campo textarea {
+    transition: border-color var(--transicion);
+}
+
+#form-contacto .campo.error input,
+#form-contacto .campo.error textarea {
+    border-color: var(--color-error);
+}
+
+#form-contacto .campo:not(.error) input[aria-invalid="false"],
+#form-contacto .campo:not(.error) textarea[aria-invalid="false"] {
+    border-color: var(--color-borde);
+}

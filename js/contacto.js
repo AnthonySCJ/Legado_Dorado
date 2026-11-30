@@ -77,6 +77,36 @@ const validadoresContacto = {
     mensaje: validarMensaje
 };
 
+const camposUsados = new Set();
+
+function validarCampo(nombre) {
+    const campo = camposContacto[nombre];
+
+    if (!camposUsados.has(campo.id)) return true;
+
+    const mensajeError = validadoresContacto[nombre](campo.value);
+
+    if (mensajeError) {
+        mostrarError(campo, mensajeError);
+        return false;
+    }
+
+    limpiarError(campo);
+    return true;
+}
+
+Object.entries(camposContacto).forEach(([nombre, campo]) => {
+    campo.addEventListener("input", () => {
+        camposUsados.add(campo.id);
+        validarCampo(nombre);
+    });
+
+    campo.addEventListener("blur", () => {
+        camposUsados.add(campo.id);
+        validarCampo(nombre);
+    });
+});
+
 if (formularioContacto) {
     formularioContacto.addEventListener("submit", (evento) => {
         evento.preventDefault();
@@ -84,13 +114,8 @@ if (formularioContacto) {
         let primerCampoInvalido = null;
 
         Object.entries(camposContacto).forEach(([nombre, campo]) => {
-            limpiarError(campo);
-            const mensajeError = validadoresContacto[nombre](campo.value);
-
-            if (mensajeError) {
-                mostrarError(campo, mensajeError);
-                primerCampoInvalido ??= campo;
-            }
+            camposUsados.add(campo.id);
+            if (!validarCampo(nombre)) primerCampoInvalido ??= campo;
         });
 
         primerCampoInvalido?.focus();
