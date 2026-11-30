@@ -1,7 +1,12 @@
 /* Dueño: Raúl · Estilos de carrito.html (móvil primero) */
 
+.tabla-responsive {
+    overflow-x: auto;
+}
+
 .tabla-carrito {
     width: 100%;
+    min-width: 560px;
     border-collapse: collapse;
 }
 
@@ -9,14 +14,43 @@
 .tabla-carrito td {
     padding: 0.75rem 0.5rem;
     text-align: left;
-    border-bottom: 1px solid var(--color-oro);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-borde);
     color: var(--color-texto);
+}
+
+.tabla-carrito th {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+    border-bottom-color: var(--color-oro);
+}
+
+.tabla-carrito td a:hover {
+    color: var(--color-oro);
+}
+
+.carrito-cantidad {
+    width: 4.5rem;
+    padding: 0.5rem;
+    text-align: center;
+    background-color: var(--color-fondo-claro);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
 }
 
 .carrito-resumen {
     display: grid;
     gap: 1rem;
     padding: 1.5rem 0;
+}
+
+.carrito-total {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 500;
 }
 
 .carrito-acciones {
@@ -34,4 +68,3 @@
         justify-items: end;
     }
 }
-
