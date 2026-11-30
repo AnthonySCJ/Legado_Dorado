@@ -1,6 +1,8 @@
+// Obtiene del DOM el formulario y el mensaje de éxito.
 const formularioContacto = document.getElementById("form-contacto");
 const mensajeExito = document.getElementById("mensaje-exito");
 
+// Guarda referencias a los campos para validarlos sin buscar el DOM repetidamente.
 const camposContacto = {
     nombre: document.getElementById("nombre-completo"),
     correo: document.getElementById("correo-electronico"),
@@ -8,6 +10,7 @@ const camposContacto = {
     mensaje: document.getElementById("mensaje")
 };
 
+// Muestra el error, marca el campo y actualiza su estado accesible.
 function mostrarError(campo, mensaje) {
     const contenedor = campo.closest(".campo");
     const error = document.getElementById(`error-${campo.id}`);
@@ -18,6 +21,7 @@ function mostrarError(campo, mensaje) {
     error.classList.remove("oculto");
 }
 
+// Oculta el error y restaura el estado visual y accesible del campo.
 function limpiarError(campo) {
     const contenedor = campo.closest(".campo");
     const error = document.getElementById(`error-${campo.id}`);
@@ -28,6 +32,7 @@ function limpiarError(campo) {
     error.classList.add("oculto");
 }
 
+// Valida nombre completo: longitud, letras y caracteres habituales de nombres.
 function validarNombre(valor) {
     const nombre = valor.trim();
 
@@ -41,8 +46,10 @@ function validarNombre(valor) {
     return "";
 }
 
+// Valida que el correo tenga texto, usuario, arroba, dominio y extensión.
 function validarCorreo(valor) {
     const correo = valor.trim();
+    // La expresión rechaza espacios y exige una estructura básica de correo.
     const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!correo) return "Escribe tu correo electrónico.";
@@ -51,6 +58,7 @@ function validarCorreo(valor) {
     return "";
 }
 
+// Valida teléfonos hondureños de ocho dígitos con prefijo +504 opcional.
 function validarTelefono(valor) {
     const telefono = valor.trim();
     const formatoTelefono = /^(?:\+504\s?)?\d{8}$/;
@@ -61,6 +69,7 @@ function validarTelefono(valor) {
     return "";
 }
 
+// Valida que el mensaje no esté vacío y tenga entre 10 y 500 caracteres.
 function validarMensaje(valor) {
     const mensaje = valor.trim();
 
@@ -71,6 +80,7 @@ function validarMensaje(valor) {
     return "";
 }
 
+// Relaciona cada campo con la función que valida su contenido.
 const validadoresContacto = {
     nombre: validarNombre,
     correo: validarCorreo,
@@ -78,8 +88,10 @@ const validadoresContacto = {
     mensaje: validarMensaje
 };
 
+// Registra qué campos ya utilizó el usuario para no mostrar errores antes de tiempo.
 const camposUsados = new Set();
 
+// Oculta la confirmación cuando el usuario vuelve a completar el formulario.
 function ocultarMensajeExito() {
     if (!mensajeExito) return;
 
@@ -87,6 +99,7 @@ function ocultarMensajeExito() {
     mensajeExito.classList.add("oculto");
 }
 
+// Muestra una confirmación local; no significa que se haya enviado el mensaje.
 function mostrarMensajeExito() {
     if (!mensajeExito) return;
 
@@ -94,6 +107,7 @@ function mostrarMensajeExito() {
     mensajeExito.classList.remove("oculto");
 }
 
+// Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
 function validarCampo(nombre) {
     const campo = camposContacto[nombre];
 
@@ -110,6 +124,7 @@ function validarCampo(nombre) {
     return true;
 }
 
+// La validación en tiempo real ocurre al escribir y al salir de cada campo.
 Object.entries(camposContacto).forEach(([nombre, campo]) => {
     campo.addEventListener("input", () => {
         ocultarMensajeExito();
@@ -124,7 +139,9 @@ Object.entries(camposContacto).forEach(([nombre, campo]) => {
 });
 
 if (formularioContacto) {
+    // Esta validación es local: no transmite información a un servidor.
     formularioContacto.addEventListener("submit", (evento) => {
+        // Evita el envío predeterminado y la recarga de la página.
         evento.preventDefault();
         ocultarMensajeExito();
 
@@ -135,11 +152,13 @@ if (formularioContacto) {
             if (!validarCampo(nombre)) primerCampoInvalido ??= campo;
         });
 
+        // Lleva el foco al primer campo incorrecto para facilitar su corrección.
         if (primerCampoInvalido) {
             primerCampoInvalido.focus();
             return;
         }
 
+        // Si todo es válido, limpia el formulario y restablece sus estados.
         formularioContacto.reset();
         camposUsados.clear();
         Object.values(camposContacto).forEach(limpiarError);
