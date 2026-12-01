@@ -38,6 +38,17 @@ function iniciarNavbar() {
     actualizarContadorCarrito();
     document.addEventListener("carrito:actualizado", actualizarContadorCarrito);
 
+    const navbar = document.querySelector(".navbar");
+
+    function actualizarSombra() {
+        if (navbar) {
+            navbar.classList.toggle("con-sombra", window.scrollY > 10);
+        }
+    }
+
+    window.addEventListener("scroll", actualizarSombra);
+    actualizarSombra();
+
     if (!boton || !menu) return;
 
     function cerrarMenu() {
