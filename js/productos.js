@@ -15,7 +15,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1200,
-        imagen: "img/productos/collar-1.svg",
+        imagen: "img/productos/collar_corazon.jpg",
         descripcion: "Collar de plata con dije en forma de corazón.",
         destacado: true
     },
@@ -25,7 +25,7 @@ const productos = [
         categoria: "aretes",
         material: "oro",
         precio: 1800,
-        imagen: "img/productos/aretes-1.svg",
+        imagen: "img/productos/aretes_clasicos.jpg",
         descripcion: "Aretes de oro con acabado brillante.",
         destacado: true
     },
@@ -35,7 +35,7 @@ const productos = [
         categoria: "pulseras",
         material: "acero",
         precio: 650,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_elegante.jpg",
         descripcion: "Pulsera de acero inoxidable para uso diario.",
         destacado: false
     },
@@ -45,7 +45,7 @@ const productos = [
         categoria: "anillos",
         material: "plata",
         precio: 950,
-        imagen: "img/productos/anillo-1.svg",
+        imagen: "img/productos/anillo_infinito.jpg",
         descripcion: "Anillo de plata con diseño de infinito.",
         destacado: false
     },
@@ -55,7 +55,7 @@ const productos = [
         categoria: "anillos",
         material: "oro",
         precio: 4800,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_compromiso.jpg",
         descripcion: "Anillo con piedra central y detalles delicados.",
         destacado: true
     },
@@ -65,7 +65,7 @@ const productos = [
         categoria: "anillos",
         material: "acero",
         precio: 450,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_minimalista.jpg",
         descripcion: "Anillo sencillo con acabado pulido.",
         destacado: false
     },
@@ -75,7 +75,7 @@ const productos = [
         categoria: "anillos",
         material: "plata",
         precio: 1350,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_corona.jpg",
         descripcion: "Anillo de plata con diseño de corona.",
         destacado: false
     },
@@ -85,7 +85,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1100,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_luna.jpg",
         descripcion: "Collar con dije en forma de luna.",
         destacado: false
     },
@@ -95,7 +95,7 @@ const productos = [
         categoria: "collares",
         material: "oro",
         precio: 3500,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_cadena_dorada.jpg",
         descripcion: "Cadena de oro con diseño tradicional.",
         destacado: true
     },
@@ -105,7 +105,7 @@ const productos = [
         categoria: "collares",
         material: "acero",
         precio: 750,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_estrella.jpg",
         descripcion: "Collar de acero con dije de estrella.",
         destacado: false
     },
@@ -115,7 +115,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1450,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_mariposa.jpg",
         descripcion: "Collar delicado con dije de mariposa.",
         destacado: false
     },
@@ -125,7 +125,7 @@ const productos = [
         categoria: "aretes",
         material: "oro",
         precio: 2200,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_argolla.jpg",
         descripcion: "Argollas de oro con acabado brillante.",
         destacado: true
     },
@@ -135,7 +135,7 @@ const productos = [
         categoria: "aretes",
         material: "plata",
         precio: 1250,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_perla.jpg",
         descripcion: "Aretes de plata con detalle de perla.",
         destacado: false
     },
@@ -145,7 +145,7 @@ const productos = [
         categoria: "aretes",
         material: "acero",
         precio: 550,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_estrella.jpg",
         descripcion: "Aretes pequeños con diseño de estrella.",
         destacado: false
     },
@@ -155,7 +155,7 @@ const productos = [
         categoria: "aretes",
         material: "plata",
         precio: 980,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_florales.jpg",
         descripcion: "Aretes con diseño inspirado en flores.",
         destacado: false
     },
@@ -165,7 +165,7 @@ const productos = [
         categoria: "pulseras",
         material: "plata",
         precio: 1500,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_corazon.jpg",
         descripcion: "Pulsera de plata con dije de corazón.",
         destacado: false
     },
@@ -175,7 +175,7 @@ const productos = [
         categoria: "pulseras",
         material: "oro",
         precio: 4200,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_tejido_dorado.jpg",
         descripcion: "Pulsera de oro con diseño entrelazado.",
         destacado: true
     },
@@ -185,7 +185,7 @@ const productos = [
         categoria: "pulseras",
         material: "acero",
         precio: 580,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_minimalista.jpg",
         descripcion: "Pulsera de acero con estilo moderno.",
         destacado: false
     },
@@ -195,7 +195,7 @@ const productos = [
         categoria: "pulseras",
         material: "plata",
         precio: 1300,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_infinito.jpg",
         descripcion: "Pulsera de plata con símbolo de infinito.",
         destacado: false
     }
