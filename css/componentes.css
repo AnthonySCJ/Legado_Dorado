@@ -246,16 +246,29 @@
     transition: color var(--transicion);
 }
 
-@media (min-width: 1025px) {
+/* Tablet: 2 columnas */
+@media (min-width: 768px) {
     .footer-contenido {
-        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
-        gap: var(--espacio-5);
+        grid-template-columns: 1fr 1fr;
     }
 
     .footer-inferior-contenido {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+    }
+
+    .footer-faq-lista {
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--espacio-5);
+    }
+}
+
+/* Escritorio: 4 columnas */
+@media (min-width: 1025px) {
+    .footer-contenido {
+        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+        gap: var(--espacio-5);
     }
 }
 
@@ -338,11 +351,4 @@
 
 .footer-faq-enlace:hover {
     text-decoration: underline;
-}
-
-@media (min-width: 768px) {
-    .footer-faq-lista {
-        grid-template-columns: 1fr 1fr;
-        column-gap: var(--espacio-5);
-    }
 }
