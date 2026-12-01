@@ -393,3 +393,15 @@
     border: none;
     border-radius: 50%;
 }
+
+/* ===== NAVBAR FIJO ===== */
+
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+html {
+    scroll-padding-top: 5rem;
+}

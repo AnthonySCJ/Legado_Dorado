@@ -106,9 +106,9 @@
     }
 
     .filtros {
-        position: sticky;
-        top: var(--espacio-3);
-    }
+    position: sticky;
+    top: 6rem;
+}
 
     .catalogo-barra {
         flex-direction: row;
