@@ -1,0 +1,123 @@
+/* Dueño: Raúl · Estilos de preguntas.html (móvil primero) */
+
+.preguntas-intro {
+    max-width: 60ch;
+    color: var(--color-texto-suave);
+}
+
+/* ===== GRUPOS ===== */
+
+.preguntas-grupo {
+    max-width: 820px;
+    margin: 0 auto var(--espacio-4);
+}
+
+.preguntas-grupo-titulo {
+    margin: 0 0 var(--espacio-2);
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+/* ===== PREGUNTA (acordeón con details/summary) ===== */
+
+.pregunta {
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.pregunta:first-of-type {
+    border-top: 1px solid var(--color-borde);
+}
+
+.pregunta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-2);
+    padding: var(--espacio-2) 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 500;
+    color: var(--color-texto);
+    transition: color var(--transicion);
+}
+
+/* Se oculta el triángulo por defecto del navegador */
+.pregunta summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Indicador + / − */
+.pregunta summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-oro);
+}
+
+.pregunta[open] summary::after {
+    content: "−";
+}
+
+.pregunta summary:hover {
+    color: var(--color-oro);
+}
+
+.pregunta summary:focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 2px;
+}
+
+.pregunta-respuesta {
+    padding: 0 0 var(--espacio-2);
+    max-width: 62ch;
+    color: var(--color-texto-suave);
+}
+
+.pregunta-respuesta p {
+    margin: 0;
+}
+
+.pregunta-respuesta a {
+    color: var(--color-oro);
+    text-decoration: underline;
+}
+
+/* ===== CIERRE ===== */
+
+.preguntas-cierre {
+    max-width: 820px;
+    margin: var(--espacio-5) auto 0;
+    padding: var(--espacio-4) var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-fondo);
+}
+
+.preguntas-cierre h3 {
+    margin: 0 0 var(--espacio-1);
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.preguntas-cierre p {
+    margin: 0 0 var(--espacio-3);
+    color: var(--color-texto-suave);
+}
+
+.preguntas-cierre .btn {
+    margin: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .pregunta summary {
+        font-size: 1.05rem;
+    }
+
+    .preguntas-cierre {
+        padding: var(--espacio-5) var(--espacio-4);
+    }
+}

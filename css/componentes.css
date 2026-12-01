@@ -263,3 +263,104 @@
         justify-content: space-between;
     }
 }
+
+/* ----- Preguntas frecuentes en el footer ----- */
+
+.footer-faq {
+    border-top: 1px solid var(--color-texto-suave);
+}
+
+.footer-faq-contenido {
+    padding-top: var(--espacio-4);
+    padding-bottom: var(--espacio-4);
+}
+
+.footer-faq h4 {
+    margin-bottom: var(--espacio-2);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+}
+
+.footer-faq-lista {
+    display: grid;
+    gap: 0;
+}
+
+.footer-pregunta {
+    border-bottom: 1px solid var(--color-texto-suave);
+}
+
+.footer-pregunta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-2);
+    padding: 0.75rem 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transicion);
+}
+
+/* Se oculta el triángulo por defecto del navegador */
+.footer-pregunta summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Indicador + / − */
+.footer-pregunta summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--color-oro);
+}
+
+.footer-pregunta[open] summary::after {
+    content: "−";
+}
+
+.footer-pregunta summary:hover {
+    color: var(--color-oro);
+}
+
+.footer-pregunta summary:focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 2px;
+}
+
+.footer-pregunta p {
+    margin: 0;
+    padding-bottom: 0.75rem;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.footer-pregunta p a {
+    color: var(--color-oro);
+    text-decoration: underline;
+}
+
+.footer-faq-enlace {
+    display: inline-block;
+    margin-top: var(--espacio-2);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+}
+
+.footer-faq-enlace:hover {
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    .footer-faq-lista {
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--espacio-5);
+    }
+}

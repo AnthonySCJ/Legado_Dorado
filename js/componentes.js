@@ -65,6 +65,39 @@
         </div>
     </div>
 
+    <div class="footer-faq">
+        <div class="container footer-faq-contenido">
+            <h4>Preguntas frecuentes</h4>
+            <div class="footer-faq-lista">
+                <details class="footer-pregunta">
+                    <summary>¿Cómo hago un pedido?</summary>
+                    <p>Agrega tus joyas al carrito y presiona «Cotizar por WhatsApp»: se abre un mensaje con tu pedido listo para enviar.</p>
+                </details>
+                <details class="footer-pregunta">
+                    <summary>¿Puedo pagar en la página?</summary>
+                    <p>No. El carrito es de cotización: te confirmamos el precio final y la forma de pago por WhatsApp.</p>
+                </details>
+                <details class="footer-pregunta">
+                    <summary>¿Puedo cambiar o quitar productos del carrito?</summary>
+                    <p>Sí. En la página del carrito puedes cambiar cantidades, quitar productos o vaciarlo.</p>
+                </details>
+                <details class="footer-pregunta">
+                    <summary>¿Con qué materiales trabajan?</summary>
+                    <p>Oro, plata y acero, en anillos, collares, aretes y pulseras.</p>
+                </details>
+                <details class="footer-pregunta">
+                    <summary>¿Cuál es el horario de atención?</summary>
+                    <p>${CONFIG.horario}</p>
+                </details>
+                <details class="footer-pregunta">
+                    <summary>¿Cómo puedo contactarlos?</summary>
+                    <p>Por <a href="${whatsappEnlace}" target="_blank" rel="noopener noreferrer">WhatsApp</a>, por teléfono al ${CONFIG.telefono} o desde la página de <a href="contacto.html">contacto</a>.</p>
+                </details>
+            </div>
+            <a href="preguntas.html" class="footer-faq-enlace">Ver todas las preguntas</a>
+        </div>
+    </div>
+
     <div class="footer-inferior">
         <div class="container footer-inferior-contenido">
             <p class="footer-derechos">© ${new Date().getFullYear()} ${CONFIG.nombreTienda}. Todos los derechos reservados.</p>

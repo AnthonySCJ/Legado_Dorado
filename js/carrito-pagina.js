@@ -1,4 +1,4 @@
-// Dueño: Raúl · Dibuja la página carrito.html
+//Dibuja la página carrito.html
 
 (function () {
     "use strict";
@@ -12,7 +12,6 @@
 
     if (!cuerpoTabla || !totalElemento || !bloqueVacio || !bloqueContenido) return;
 
-    /* Devuelve los productos del carrito con sus datos, sin los que ya no existen. */
     function obtenerLineas() {
         return obtenerCarrito()
             .map((item) => ({ producto: buscarProductoPorId(item.id), cantidad: item.cantidad }))
@@ -46,7 +45,6 @@
         totalElemento.textContent = formatoPrecio(totalPrecio());
     }
 
-    /* Arma el mensaje de cotización y abre WhatsApp. */
     function cotizarPorWhatsApp() {
         const lineas = obtenerLineas();
         if (lineas.length === 0) {
@@ -59,13 +57,15 @@
         ).join("\n");
 
         const mensaje = `Hola, quiero cotizar este pedido de ${CONFIG.nombreTienda}:\n\n${detalle}\n\nTotal estimado: ${formatoPrecio(totalPrecio())}`;
-        const ventana = window.open(crearEnlaceWhatsApp(mensaje), "_blank", "noopener");
+        const ventana = window.open(crearEnlaceWhatsApp(mensaje), "_blank");
 
-        // Si el navegador bloqueó la ventana emergente, se avisa en lugar de fallar en silencio.
-        if (!ventana) mostrarAviso("Permite las ventanas emergentes para abrir WhatsApp");
+        if (ventana) {
+            ventana.opener = null;
+        } else {
+            mostrarAviso("Permite las ventanas emergentes para abrir WhatsApp");
+        }
     }
 
-    // Quitar y cambiar cantidad (un solo listener por tipo de evento)
     cuerpoTabla.addEventListener("click", (e) => {
         const boton = e.target.closest("[data-quitar]");
         if (boton) quitarDelCarrito(boton.dataset.quitar);
@@ -76,7 +76,6 @@
         if (!campo) return;
 
         const cantidad = Number(campo.value);
-        // Validación: solo enteros de 1 en adelante; si no, se restaura el valor anterior.
         if (!Number.isInteger(cantidad) || cantidad < 1) {
             mostrarAviso("La cantidad debe ser un número entero mayor que 0");
             dibujarCarrito();
