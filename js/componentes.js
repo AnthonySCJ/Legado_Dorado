@@ -1,5 +1,6 @@
 (function () {
     "use strict";
+        const mensajeWhatsApp = "Hola, quiero información sobre sus joyas.";
 
     const navbarHTML = `
 <header class="navbar">
@@ -27,7 +28,7 @@
 
     function crearFooterHTML() {
         const telefonoEnlace = "tel:" + CONFIG.telefono.replace(/[^\d+]/g, "");
-        const whatsappEnlace = crearEnlaceWhatsApp("Hola, quiero información sobre sus joyas.");
+        const whatsappEnlace = crearEnlaceWhatsApp(mensajeWhatsApp);
         const horarioHTML = CONFIG.horario
     .split(" · ")
     .map((tramo) => `<li>${tramo}</li>`)
@@ -117,11 +118,23 @@
         if (contenedor) contenedor.innerHTML = html;
     }
 
-    insertar("navbar", navbarHTML);
+    function insertarBotonWhatsApp() {
+        const enlace = document.createElement("a");
+        enlace.className = "btn-whatsapp";
+        enlace.href = crearEnlaceWhatsApp(mensajeWhatsApp);
+        enlace.target = "_blank";
+        enlace.rel = "noopener noreferrer";
+        enlace.setAttribute("aria-label", "Escribir a Legado Dorado por WhatsApp");
+        enlace.textContent = "WhatsApp";
+        document.body.appendChild(enlace);
+    }
+
+        insertar("navbar", navbarHTML);
 
     if (typeof iniciarNavbar === "function") {
         iniciarNavbar();
     }
 
     insertar("footer", crearFooterHTML());
+    insertarBotonWhatsApp();
 })();

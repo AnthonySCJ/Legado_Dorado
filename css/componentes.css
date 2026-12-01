@@ -19,8 +19,7 @@
     min-height: 76px;
 }
 
-.navbar-logo em,
-.footer-logo em {
+.navbar-logo {
     font-family: var(--fuente-titulos);
     font-size: 1.7rem;
     line-height: 1;
@@ -28,7 +27,8 @@
     color: var(--color-texto);
 }
 
-.navbar-logo em {
+.navbar-logo em,
+.footer-logo em {
     font-style: italic;
     color: var(--color-oro);
 }
