@@ -309,6 +309,10 @@
     .slide img {
         aspect-ratio: 16 / 7;
     }
+
+    .hero-img-principal {
+        aspect-ratio: 4 /3;
+    }
 }
 
 /* ===== ESCRITORIO ===== */
@@ -318,5 +322,9 @@
         grid-template-columns: 1.1fr 1fr;
         align-items: center;
         gap: var(--espacio-5);
+    }
+
+    .hero-img-principal {
+        aspect-ratio: 4 / 5;
     }
 }
