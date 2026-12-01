@@ -15,7 +15,9 @@ class Carrusel {
         this.slides = Array.from(this.cinta.querySelectorAll(".slide"));
         this.total = this.slides.length;
         this.indice = 0;
+        this.indicadores = [];
         this.crearNavegacion();
+        this.irA(0);
     }
 
     /* Mueve la cinta hasta el slide indicado (da la vuelta al llegar al final). */
@@ -25,6 +27,7 @@ class Carrusel {
         }
         this.indice = (indice + this.total) % this.total;
         this.cinta.style.transform = "translateX(-" + (this.indice * 100) + "%)";
+        this.actualizarIndicadores();
     }
 
     siguiente() {
@@ -35,7 +38,7 @@ class Carrusel {
         this.irA(this.indice - 1);
     }
 
-    /* Crea los botones anterior y siguiente. */
+    /* Crea los botones anterior/siguiente y los indicadores de posición. */
     crearNavegacion() {
         var btnAnterior = document.createElement("button");
         btnAnterior.type = "button";
@@ -51,8 +54,27 @@ class Carrusel {
         btnSiguiente.textContent = "\u203A";
         btnSiguiente.addEventListener("click", () => this.siguiente());
 
+        var contenedor = document.createElement("div");
+        contenedor.className = "carrusel-indicadores";
+        for (let i = 0; i < this.total; i++) {
+            var punto = document.createElement("button");
+            punto.type = "button";
+            punto.className = "indicador";
+            punto.setAttribute("aria-label", "Ir a la imagen " + (i + 1));
+            punto.addEventListener("click", () => this.irA(i));
+            this.indicadores.push(punto);
+            contenedor.appendChild(punto);
+        }
+
         this.carrusel.appendChild(btnAnterior);
         this.carrusel.appendChild(btnSiguiente);
+        this.carrusel.appendChild(contenedor);
+    }
+
+    actualizarIndicadores() {
+        this.indicadores.forEach((punto, i) => {
+            punto.classList.toggle("activo", i === this.indice);
+        });
     }
 }
 
@@ -62,4 +84,3 @@ document.addEventListener("DOMContentLoaded", function () {
         new Carrusel(nodo);
     }
 });
-
