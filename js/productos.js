@@ -35,7 +35,7 @@ const productos = [
         categoria: "pulseras",
         material: "acero",
         precio: 650,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_elegante.jpg",
         descripcion: "Pulsera de acero inoxidable para uso diario.",
         destacado: false
     },
@@ -165,7 +165,7 @@ const productos = [
         categoria: "pulseras",
         material: "plata",
         precio: 1500,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_corazon.jpg",
         descripcion: "Pulsera de plata con dije de corazón.",
         destacado: false
     },
@@ -175,7 +175,7 @@ const productos = [
         categoria: "pulseras",
         material: "oro",
         precio: 4200,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_tejido_dorado.jpg",
         descripcion: "Pulsera de oro con diseño entrelazado.",
         destacado: true
     },
@@ -185,7 +185,7 @@ const productos = [
         categoria: "pulseras",
         material: "acero",
         precio: 580,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_minimalista.jpg",
         descripcion: "Pulsera de acero con estilo moderno.",
         destacado: false
     },
@@ -195,7 +195,7 @@ const productos = [
         categoria: "pulseras",
         material: "plata",
         precio: 1300,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/pulsera_infinito.jpg",
         descripcion: "Pulsera de plata con símbolo de infinito.",
         destacado: false
     }
