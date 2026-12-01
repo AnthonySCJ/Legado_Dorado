@@ -25,7 +25,7 @@ const productos = [
         categoria: "aretes",
         material: "oro",
         precio: 1800,
-        imagen: "img/productos/aretes-1.svg",
+        imagen: "img/productos/aretes_clasicos.jpg",
         descripcion: "Aretes de oro con acabado brillante.",
         destacado: true
     },
@@ -125,7 +125,7 @@ const productos = [
         categoria: "aretes",
         material: "oro",
         precio: 2200,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_argolla.jpg",
         descripcion: "Argollas de oro con acabado brillante.",
         destacado: true
     },
@@ -135,7 +135,7 @@ const productos = [
         categoria: "aretes",
         material: "plata",
         precio: 1250,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_perla.jpg",
         descripcion: "Aretes de plata con detalle de perla.",
         destacado: false
     },
@@ -145,7 +145,7 @@ const productos = [
         categoria: "aretes",
         material: "acero",
         precio: 550,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_estrella.jpg",
         descripcion: "Aretes pequeños con diseño de estrella.",
         destacado: false
     },
@@ -155,7 +155,7 @@ const productos = [
         categoria: "aretes",
         material: "plata",
         precio: 980,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/aretes_florales.jpg",
         descripcion: "Aretes con diseño inspirado en flores.",
         destacado: false
     },
