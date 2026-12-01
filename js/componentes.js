@@ -1,8 +1,7 @@
-// js/componentes.js
-// Dueño: Ernesto
-// Inserta el navbar y el footer en todas las páginas.
+(function () {
+    "use strict";
 
-const NAVBAR_HTML = `
+    const navbarHTML = `
 <header class="navbar">
     <div class="container navbar-contenido">
         <a href="index.html" class="navbar-logo">Legado <em>Dorado</em></a>
@@ -13,7 +12,7 @@ const NAVBAR_HTML = `
                 <li><a href="catalogo.html" data-pagina="catalogo">Catálogo</a></li>
                 <li><a href="nosotros.html" data-pagina="nosotros">Nosotros</a></li>
                 <li><a href="contacto.html" data-pagina="contacto">Contacto</a></li>
-                <li><a href="carrito.html" data-pagina="carrito">Carrito</a></li>
+                <li><a href="carrito.html" data-pagina="carrito">Carrito<span class="carrito-contador oculto" id="carrito-contador"></span></a></li>
             </ul>
         </nav>
 
@@ -26,12 +25,16 @@ const NAVBAR_HTML = `
 </header>
 `;
 
-const FOOTER_HTML = `
+    function crearFooterHTML() {
+        const telefonoEnlace = "tel:" + CONFIG.telefono.replace(/[^\d+]/g, "");
+        const whatsappEnlace = crearEnlaceWhatsApp("Hola, quiero información sobre sus joyas.");
+
+        return `
 <footer class="footer-sitio">
     <div class="container footer-contenido">
         <div class="footer-columna footer-marca">
             <a href="index.html" class="footer-logo">Legado <em>Dorado</em></a>
-            <p>Joyería artesanal hecha a mano en Honduras. Piezas simples con significado duradero.</p>
+            <p>${CONFIG.subtitulo}. Piezas simples con significado duradero.</p>
         </div>
 
         <div class="footer-columna">
@@ -47,8 +50,8 @@ const FOOTER_HTML = `
         <div class="footer-columna">
             <h4>Contacto</h4>
             <ul>
-                <li>Teléfono: +504 0000-0000</li>
-                <li>WhatsApp: +504 0000-0000</li>
+                <li>Teléfono: <a href="${telefonoEnlace}">${CONFIG.telefono}</a></li>
+                <li>WhatsApp: <a href="${whatsappEnlace}" target="_blank" rel="noopener noreferrer">${CONFIG.telefono}</a></li>
             </ul>
         </div>
 
@@ -64,35 +67,26 @@ const FOOTER_HTML = `
 
     <div class="footer-inferior">
         <div class="container footer-inferior-contenido">
-            <p class="footer-derechos">© ${new Date().getFullYear()} Legado Dorado. Todos los derechos reservados.</p>
+            <p class="footer-derechos">© ${new Date().getFullYear()} ${CONFIG.nombreTienda}. Todos los derechos reservados.</p>
             <ul class="footer-redes">
-                <li><a href="#" aria-label="Instagram de Legado Dorado">Instagram</a></li>
-                <li><a href="#" aria-label="Facebook de Legado Dorado">Facebook</a></li>
-                <li><a href="#" aria-label="WhatsApp de Legado Dorado">WhatsApp</a></li>
+                <li><a href="contacto.html#redes-contacto">Redes sociales</a></li>
             </ul>
         </div>
     </div>
 </footer>
 `;
-
-function insertarNavbar() {
-    const contenedor = document.getElementById("navbar");
-    if (contenedor) {
-        contenedor.innerHTML = NAVBAR_HTML;
     }
-}
 
-function insertarFooter() {
-    const contenedor = document.getElementById("footer");
-    if (contenedor) {
-        contenedor.innerHTML = FOOTER_HTML;
+    function insertar(idContenedor, html) {
+        const contenedor = document.getElementById(idContenedor);
+        if (contenedor) contenedor.innerHTML = html;
     }
-}
 
-insertarNavbar();
+    insertar("navbar", navbarHTML);
 
-if (typeof iniciarNavbar === "function") {
-    iniciarNavbar();
-}
+    if (typeof iniciarNavbar === "function") {
+        iniciarNavbar();
+    }
 
-insertarFooter();
+    insertar("footer", crearFooterHTML());
+})();
