@@ -3,7 +3,7 @@
    Carrusel de la página de inicio (adaptado del ejemplo visto en clase). */
 
 class Carrusel {
-    constructor(nodo) {
+    constructor(nodo, tiempoPorSlide = 4000) {
         if (!nodo) {
             throw new Error("El nodo del carrusel no es válido");
         }
@@ -16,8 +16,11 @@ class Carrusel {
         this.total = this.slides.length;
         this.indice = 0;
         this.indicadores = [];
+        this.tiempo = tiempoPorSlide;
+        this.temporizador = null;
         this.crearNavegacion();
         this.irA(0);
+        this.activarAutoplay();
     }
 
     /* Mueve la cinta hasta el slide indicado (da la vuelta al llegar al final). */
@@ -69,6 +72,24 @@ class Carrusel {
         this.carrusel.appendChild(btnAnterior);
         this.carrusel.appendChild(btnSiguiente);
         this.carrusel.appendChild(contenedor);
+    }
+
+        /* Pasa de slide automáticamente cada cierto tiempo. */
+    iniciar() {
+        if (this.total < 2) {
+            return;
+        }
+        this.detener();
+        this.temporizador = setInterval(() => this.siguiente(), this.tiempo);
+    }
+
+    detener() {
+        clearInterval(this.temporizador);
+        this.temporizador = null;
+    }
+
+    activarAutoplay() {
+        this.iniciar();
     }
 
     actualizarIndicadores() {
