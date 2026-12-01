@@ -12,6 +12,7 @@
                 <li><a href="index.html" data-pagina="inicio">Inicio</a></li>
                 <li><a href="catalogo.html" data-pagina="catalogo">Catálogo</a></li>
                 <li><a href="nosotros.html" data-pagina="nosotros">Nosotros</a></li>
+                <li><a href="como-ayudar.html" data-pagina="como-ayudar">Cómo ayudar</a></li>
                 <li><a href="contacto.html" data-pagina="contacto">Contacto</a></li>
                 <li><a href="carrito.html" data-pagina="carrito">Carrito<span class="carrito-contador oculto" id="carrito-contador"></span></a></li>
             </ul>
@@ -48,6 +49,7 @@
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="catalogo.html">Catálogo</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="como-ayudar.html">Cómo ayudar</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
         </div>
