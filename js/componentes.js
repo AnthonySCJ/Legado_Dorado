@@ -129,6 +129,23 @@
         document.body.appendChild(enlace);
     }
 
+    function insertarBotonSubir() {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btn-subir oculto";
+        boton.setAttribute("aria-label", "Volver arriba");
+        boton.textContent = "↑";
+        document.body.appendChild(boton);
+
+        window.addEventListener("scroll", () => {
+            boton.classList.toggle("oculto", window.scrollY < 300);
+        });
+
+        boton.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+
         insertar("navbar", navbarHTML);
 
     if (typeof iniciarNavbar === "function") {
@@ -137,4 +154,5 @@
 
     insertar("footer", crearFooterHTML());
     insertarBotonWhatsApp();
+    insertarBotonSubir();
 })();
