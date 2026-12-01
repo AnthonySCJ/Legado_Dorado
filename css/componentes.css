@@ -130,6 +130,8 @@
         z-index: 100;
         background-color: var(--color-fondo);
         border-bottom: 1px solid var(--color-borde);
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
     }
 
     .menu.abierto {
@@ -230,7 +232,7 @@
     flex-direction: column;
     gap: var(--espacio-2);
     padding-top: var(--espacio-3);
-    padding-bottom: var(--espacio-3);
+    padding-bottom: 8rem;
     font-size: 0.8rem;
 }
 
