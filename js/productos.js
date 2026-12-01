@@ -5,7 +5,7 @@ const productos = [
         categoria: "anillos",
         material: "oro",
         precio: 2500,
-        imagen: "img/productos/anillo-1.svg",
+        imagen: "img/productos/anillo_solitario.jpg",
         descripcion: "Anillo de oro con piedra central y diseño elegante.",
         destacado: true
     },
