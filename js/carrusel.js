@@ -88,8 +88,17 @@ class Carrusel {
         this.temporizador = null;
     }
 
+        /* El autoplay se pausa con el mouse o el teclado encima.
+       Quien prefiere menos movimiento no lo recibe. */
     activarAutoplay() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
         this.iniciar();
+        this.carrusel.addEventListener("mouseenter", () => this.detener());
+        this.carrusel.addEventListener("mouseleave", () => this.iniciar());
+        this.carrusel.addEventListener("focusin", () => this.detener());
+        this.carrusel.addEventListener("focusout", () => this.iniciar());
     }
 
     actualizarIndicadores() {
