@@ -353,26 +353,43 @@
     text-decoration: underline;
 }
 
-/* ===== BOTÓN FLOTANTE DE WHATSAPP ===== */
+/* ===== BOTONES FLOTANTES (WhatsApp y volver arriba) ===== */
 
-.btn-whatsapp {
+.btn-whatsapp,
+.btn-subir {
     position: fixed;
     right: 1.25rem;
-    bottom: 1.25rem;
     z-index: 900;
+    color: var(--color-fondo);
+    background-color: var(--color-texto);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.btn-whatsapp:hover,
+.btn-subir:hover {
+    background-color: var(--color-oro);
+    transform: translateY(-3px);
+}
+
+.btn-whatsapp {
+    bottom: 1.25rem;
     padding: 0.9rem 1.3rem;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-fondo);
-    background-color: var(--color-texto);
     border-radius: 2rem;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: background-color var(--transicion), transform var(--transicion);
 }
 
-.btn-whatsapp:hover {
-    background-color: var(--color-oro);
-    transform: translateY(-3px);
+.btn-subir {
+    bottom: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50%;
 }
