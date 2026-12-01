@@ -341,3 +341,19 @@
         right: 1.5rem;
     }
 }
+
+/* ===== PANTALLA ANCHA ===== */
+
+@media (min-width: 1328px) {
+    .hero {
+        gap: var(--espacio-6);
+    }
+
+    .hero-img-secundaria {
+        right: -1.5rem;
+    }
+
+    .slide img {
+        max-height: 640px;
+    }
+}
