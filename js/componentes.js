@@ -148,10 +148,6 @@
 
         insertar("navbar", navbarHTML);
 
-    if (typeof iniciarNavbar === "function") {
-        iniciarNavbar();
-    }
-
     insertar("footer", crearFooterHTML());
     insertarBotonWhatsApp();
     insertarBotonSubir();
