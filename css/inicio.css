@@ -327,4 +327,17 @@
     .hero-img-principal {
         aspect-ratio: 4 / 5;
     }
+
+    .carrusel-btn {
+        width: 52px;
+        height: 52px;
+    }
+
+    .carrusel-btn-anterior {
+        left: 1.5rem;
+    }
+
+    .carrusel-btn-siguiente {
+        right: 1.5rem;
+    }
 }
