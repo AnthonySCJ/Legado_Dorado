@@ -15,6 +15,8 @@
                 <li><a href="como-ayudar.html" data-pagina="como-ayudar">Cómo ayudar</a></li>
                 <li><a href="contacto.html" data-pagina="contacto">Contacto</a></li>
                 <li><a href="carrito.html" data-pagina="carrito">Carrito<span class="carrito-contador oculto" id="carrito-contador"></span></a></li>
+                <li><a href="blog.html" data-pagina="blog">Blog</a></li>
+                <li><a href="privacidad.html" data-pagina="privacidad">Privacidad</a></li>
             </ul>
         </nav>
 
@@ -51,6 +53,8 @@
                 <li><a href="nosotros.html">Nosotros</a></li>
                 <li><a href="como-ayudar.html">Cómo ayudar</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="privacidad.html">Privacidad</a></li>
             </ul>
         </div>
 
