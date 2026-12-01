@@ -15,6 +15,7 @@ class Carrusel {
         this.slides = Array.from(this.cinta.querySelectorAll(".slide"));
         this.total = this.slides.length;
         this.indice = 0;
+        this.crearNavegacion();
     }
 
     /* Mueve la cinta hasta el slide indicado (da la vuelta al llegar al final). */
@@ -32,6 +33,26 @@ class Carrusel {
 
     anterior() {
         this.irA(this.indice - 1);
+    }
+
+    /* Crea los botones anterior y siguiente. */
+    crearNavegacion() {
+        var btnAnterior = document.createElement("button");
+        btnAnterior.type = "button";
+        btnAnterior.className = "carrusel-btn carrusel-btn-anterior";
+        btnAnterior.setAttribute("aria-label", "Imagen anterior");
+        btnAnterior.textContent = "\u2039";
+        btnAnterior.addEventListener("click", () => this.anterior());
+
+        var btnSiguiente = document.createElement("button");
+        btnSiguiente.type = "button";
+        btnSiguiente.className = "carrusel-btn carrusel-btn-siguiente";
+        btnSiguiente.setAttribute("aria-label", "Imagen siguiente");
+        btnSiguiente.textContent = "\u203A";
+        btnSiguiente.addEventListener("click", () => this.siguiente());
+
+        this.carrusel.appendChild(btnAnterior);
+        this.carrusel.appendChild(btnSiguiente);
     }
 }
 
