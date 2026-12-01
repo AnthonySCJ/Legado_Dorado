@@ -309,6 +309,10 @@
     .slide img {
         aspect-ratio: 16 / 7;
     }
+
+    .hero-img-principal {
+        aspect-ratio: 4 /3;
+    }
 }
 
 /* ===== ESCRITORIO ===== */
@@ -318,5 +322,38 @@
         grid-template-columns: 1.1fr 1fr;
         align-items: center;
         gap: var(--espacio-5);
+    }
+
+    .hero-img-principal {
+        aspect-ratio: 4 / 5;
+    }
+
+    .carrusel-btn {
+        width: 52px;
+        height: 52px;
+    }
+
+    .carrusel-btn-anterior {
+        left: 1.5rem;
+    }
+
+    .carrusel-btn-siguiente {
+        right: 1.5rem;
+    }
+}
+
+/* ===== PANTALLA ANCHA ===== */
+
+@media (min-width: 1328px) {
+    .hero {
+        gap: var(--espacio-6);
+    }
+
+    .hero-img-secundaria {
+        right: -1.5rem;
+    }
+
+    .slide img {
+        max-height: 640px;
     }
 }

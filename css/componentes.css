@@ -6,8 +6,14 @@
 /* ===== NAVBAR ===== */
 
 .navbar {
+    position: relative;
     background-color: var(--color-fondo);
     border-bottom: 1px solid var(--color-borde);
+    transition: box-shadow var(--transicion);
+}
+
+.navbar.con-sombra {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
 }
 
 .navbar-contenido {
@@ -26,7 +32,8 @@
     color: var(--color-texto);
 }
 
-.navbar-logo em {
+.navbar-logo em,
+.footer-logo em {
     font-style: italic;
     color: var(--color-oro);
 }
@@ -109,10 +116,6 @@
 
 /* ===== MENÚ RESPONSIVE ===== */
 
-.navbar {
-    position: relative;
-}
-
 @media (max-width: 1024px) {
     .btn-menu {
         display: flex;
@@ -127,6 +130,8 @@
         z-index: 100;
         background-color: var(--color-fondo);
         border-bottom: 1px solid var(--color-borde);
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
     }
 
     .menu.abierto {
@@ -184,18 +189,14 @@
     line-height: 1;
 }
 
-.footer-logo em {
-    font-style: italic;
-    color: var(--color-oro);
-}
-
 .footer-marca p {
     max-width: 320px;
     font-size: 0.9rem;
     opacity: 0.8;
 }
 
-.footer-columna h4 {
+.footer-columna h4,
+.footer-faq h4 {
     margin-bottom: var(--espacio-2);
     font-family: inherit;
     font-size: 0.72rem;
@@ -221,7 +222,8 @@
 }
 
 
-.footer-inferior {
+.footer-inferior,
+.footer-faq {
     border-top: 1px solid var(--color-texto-suave);
 }
 
@@ -230,7 +232,7 @@
     flex-direction: column;
     gap: var(--espacio-2);
     padding-top: var(--espacio-3);
-    padding-bottom: var(--espacio-3);
+    padding-bottom: 8rem;
     font-size: 0.8rem;
 }
 
@@ -251,10 +253,10 @@
     transition: color var(--transicion);
 }
 
-@media (min-width: 1025px) {
+/* Tablet: 2 columnas */
+@media (min-width: 768px) {
     .footer-contenido {
-        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
-        gap: var(--espacio-5);
+        grid-template-columns: 1fr 1fr;
     }
 
     .footer-inferior-contenido {
@@ -262,28 +264,28 @@
         align-items: center;
         justify-content: space-between;
     }
+
+    .footer-faq-lista {
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--espacio-5);
+    }
+}
+
+/* Escritorio: 4 columnas */
+@media (min-width: 1025px) {
+    .footer-contenido {
+        grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+        gap: var(--espacio-5);
+    }
 }
 
 /* ----- Preguntas frecuentes en el footer ----- */
-
-.footer-faq {
-    border-top: 1px solid var(--color-texto-suave);
-}
 
 .footer-faq-contenido {
     padding-top: var(--espacio-4);
     padding-bottom: var(--espacio-4);
 }
 
-.footer-faq h4 {
-    margin-bottom: var(--espacio-2);
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-oro);
-}
 
 .footer-faq-lista {
     display: grid;
@@ -358,9 +360,55 @@
     text-decoration: underline;
 }
 
-@media (min-width: 768px) {
-    .footer-faq-lista {
-        grid-template-columns: 1fr 1fr;
-        column-gap: var(--espacio-5);
-    }
+/* ===== BOTONES FLOTANTES (WhatsApp y volver arriba) ===== */
+
+.btn-whatsapp,
+.btn-subir {
+    position: fixed;
+    right: 1.25rem;
+    z-index: 900;
+    color: var(--color-fondo);
+    background-color: var(--color-texto);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.btn-whatsapp:hover,
+.btn-subir:hover {
+    background-color: var(--color-oro);
+    transform: translateY(-3px);
+}
+
+.btn-whatsapp {
+    bottom: 1.25rem;
+    padding: 0.9rem 1.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2rem;
+}
+
+.btn-subir {
+    bottom: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50%;
+}
+
+/* ===== NAVBAR FIJO ===== */
+
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+html {
+    scroll-padding-top: 5rem;
 }
