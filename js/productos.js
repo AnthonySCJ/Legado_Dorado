@@ -15,7 +15,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1200,
-        imagen: "img/productos/collar-1.svg",
+        imagen: "img/productos/collar_corazon.jpg",
         descripcion: "Collar de plata con dije en forma de corazón.",
         destacado: true
     },
@@ -45,7 +45,7 @@ const productos = [
         categoria: "anillos",
         material: "plata",
         precio: 950,
-        imagen: "img/productos/anillo-1.svg",
+        imagen: "img/productos/anillo_infinito.jpg",
         descripcion: "Anillo de plata con diseño de infinito.",
         destacado: false
     },
@@ -55,7 +55,7 @@ const productos = [
         categoria: "anillos",
         material: "oro",
         precio: 4800,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_compromiso.jpg",
         descripcion: "Anillo con piedra central y detalles delicados.",
         destacado: true
     },
@@ -65,7 +65,7 @@ const productos = [
         categoria: "anillos",
         material: "acero",
         precio: 450,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_minimalista.jpg",
         descripcion: "Anillo sencillo con acabado pulido.",
         destacado: false
     },
@@ -75,7 +75,7 @@ const productos = [
         categoria: "anillos",
         material: "plata",
         precio: 1350,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/anillo_corona.jpg",
         descripcion: "Anillo de plata con diseño de corona.",
         destacado: false
     },
@@ -85,7 +85,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1100,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_luna.jpg",
         descripcion: "Collar con dije en forma de luna.",
         destacado: false
     },
@@ -95,7 +95,7 @@ const productos = [
         categoria: "collares",
         material: "oro",
         precio: 3500,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_cadena_dorada.jpg",
         descripcion: "Cadena de oro con diseño tradicional.",
         destacado: true
     },
@@ -105,7 +105,7 @@ const productos = [
         categoria: "collares",
         material: "acero",
         precio: 750,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_estrella.jpg",
         descripcion: "Collar de acero con dije de estrella.",
         destacado: false
     },
@@ -115,7 +115,7 @@ const productos = [
         categoria: "collares",
         material: "plata",
         precio: 1450,
-        imagen: "img/placeholder.svg",
+        imagen: "img/productos/collar_mariposa.jpg",
         descripcion: "Collar delicado con dije de mariposa.",
         destacado: false
     },
