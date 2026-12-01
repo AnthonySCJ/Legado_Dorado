@@ -1,0 +1,140 @@
+.privacidad-cabecera {
+    background-color: var(--color-fondo-claro);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.privacidad-cabecera .container > p:not(.eyebrow):not(.privacidad-fecha) {
+    max-width: 56ch;
+    color: var(--color-texto-suave);
+}
+
+.privacidad-fecha {
+    margin: var(--espacio-2) 0 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+}
+
+
+.privacidad-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-4);
+    align-items: start;
+}
+
+.privacidad-indice {
+    padding: var(--espacio-3);
+    background-color: var(--color-fondo-claro);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.privacidad-indice h2 {
+    margin-bottom: var(--espacio-2);
+    padding-bottom: var(--espacio-1);
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--color-oro);
+}
+
+.privacidad-indice ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: indice;
+}
+
+.privacidad-indice li {
+    counter-increment: indice;
+}
+
+.privacidad-indice a {
+    display: flex;
+    gap: var(--espacio-1);
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+    transition: color var(--transicion);
+}
+
+.privacidad-indice a::before {
+    content: counter(indice, decimal-leading-zero);
+    color: var(--color-oro);
+    font-variant-numeric: tabular-nums;
+}
+
+.privacidad-indice a:hover,
+.privacidad-indice a:focus-visible {
+    color: var(--color-oro);
+}
+
+
+.privacidad-contenido {
+    max-width: 70ch;
+    counter-reset: seccion;
+}
+
+.privacidad-contenido section {
+    padding-bottom: var(--espacio-3);
+    margin-bottom: var(--espacio-3);
+    border-bottom: 1px solid var(--color-borde);
+    scroll-margin-top: var(--espacio-5);
+}
+
+.privacidad-contenido section:last-child {
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.privacidad-contenido h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espacio-2);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.privacidad-contenido h2::before {
+    counter-increment: seccion;
+    content: counter(seccion, decimal-leading-zero);
+    font-family: var(--fuente-texto);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--color-oro);
+}
+
+.privacidad-contenido ul {
+    margin: 0 0 var(--espacio-2);
+    padding-left: 1.25rem;
+}
+
+.privacidad-contenido li {
+    margin-bottom: var(--espacio-1);
+}
+
+.privacidad-contenido li::marker {
+    color: var(--color-oro);
+}
+
+.privacidad-contenido p a {
+    color: var(--color-oro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.privacidad-contacto .btn {
+    margin-top: var(--espacio-1);
+}
+
+
+@media (min-width: 1025px) {
+    .privacidad-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: var(--espacio-5);
+    }
+
+    .privacidad-indice {
+        position: sticky;
+        top: var(--espacio-4);
+    }
+}
