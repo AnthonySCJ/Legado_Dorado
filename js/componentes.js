@@ -28,6 +28,10 @@
     function crearFooterHTML() {
         const telefonoEnlace = "tel:" + CONFIG.telefono.replace(/[^\d+]/g, "");
         const whatsappEnlace = crearEnlaceWhatsApp("Hola, quiero información sobre sus joyas.");
+        const horarioHTML = CONFIG.horario
+    .split(" · ")
+    .map((tramo) => `<li>${tramo}</li>`)
+    .join("");
 
         return `
 <footer class="footer-sitio">
@@ -58,9 +62,7 @@
         <div class="footer-columna">
             <h4>Horario</h4>
             <ul>
-                <li>Lunes a viernes: 9:00 a.m. – 6:00 p.m.</li>
-                <li>Sábados: 9:00 a.m. – 1:00 p.m.</li>
-                <li>Domingos: cerrado</li>
+                ${horarioHTML}
             </ul>
         </div>
     </div>
