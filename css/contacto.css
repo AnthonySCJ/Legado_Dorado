@@ -230,7 +230,7 @@
     transition: border-color var(--transicion), color var(--transicion), transform var(--transicion);
 }
 
-#contacto-formulario .red-social-pendiente:hover {
+#contacto-formulario a.red-social:hover {
     color: var(--color-texto);
     border-color: var(--color-oro);
     transform: translateY(-2px);
