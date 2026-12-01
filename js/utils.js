@@ -2,7 +2,7 @@ const CONFIG = {
     nombreTienda: "Legado Dorado",
     subtitulo: "Joyería artesanal · Honduras", 
     whatsapp: "50432830850",    
-    correo: "contacto@ejemplo.com",            
+    correo: "yesy.gonzales27@gmail.com",            
     telefono: "+504 3283-0850",                
     direccion: "[Dirección de la joyería]",    
     horario: "Lunes a viernes, 9:00 a.m. a 6:00 p.m. · Sábados, 9:00 a.m. a 1:00 p.m.",
