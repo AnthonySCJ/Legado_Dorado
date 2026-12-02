@@ -15,10 +15,11 @@
 #encabezado-contacto h1 {
     margin-bottom: var(--espacio-2);
     font-family: var(--fuente-titulos);
-    font-size: clamp(3.2rem, 15vw, 5.8rem);
+    font-size: clamp(2.8rem, 14vw, 5.6rem);
     font-weight: 400;
-    line-height: 0.95;
+    line-height: 1;
     letter-spacing: -0.04em;
+    overflow-wrap: break-word;
 }
 
 #encabezado-contacto h1::after {
@@ -26,13 +27,13 @@
     display: block;
     width: 3rem;
     height: 1px;
-    margin-top: var(--espacio-3);
+    margin-top: var(--espacio-2);
     background-color: var(--color-oro);
 }
 
 #encabezado-contacto .container > p:last-child {
     max-width: 520px;
-    margin-bottom: 0;
+    margin: 0;
     color: var(--color-texto-suave);
 }
 

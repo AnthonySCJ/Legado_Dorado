@@ -13,17 +13,21 @@
     display: flex;
     align-items: flex-end;
     min-height: 220px;
+    padding-top: var(--espacio-2);
+    padding-bottom: var(--espacio-2);
 }
 
 #encabezado-nosotros h1 {
     position: relative;
+    width: 100%;
     max-width: 7ch;
     margin: 0;
     font-family: var(--fuente-titulos);
-    font-size: clamp(3.6rem, 15vw, 6rem);
+    font-size: clamp(2.9rem, 14vw, 5.8rem);
     font-weight: 400;
-    line-height: 0.9;
+    line-height: 0.95;
     letter-spacing: -0.04em;
+    overflow-wrap: break-word;
 }
 
 #encabezado-nosotros h1::after {
@@ -183,6 +187,12 @@
 @media (min-width: 768px) {
     #encabezado-nosotros .container {
         min-height: 280px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    #encabezado-nosotros h1 {
+        font-size: clamp(3.6rem, 15vw, 6rem);
     }
 
     #historia .historia-contenido {
