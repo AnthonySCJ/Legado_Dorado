@@ -362,3 +362,28 @@
         padding: var(--espacio-5);
     }
 }
+
+/* Botones flotantes: separación segura solo en Contacto. */
+@media (max-width: 1024px) {
+    #contacto-formulario .contacto-layout {
+        padding-bottom: 4rem;
+    }
+}
+
+body[data-pagina="contacto"] .btn-whatsapp {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    min-width: 44px;
+    min-height: 44px;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+body[data-pagina="contacto"] .btn-subir {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
+    min-width: 44px;
+    min-height: 44px;
+}
