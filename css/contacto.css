@@ -139,6 +139,18 @@
     padding: var(--espacio-2) var(--espacio-3);
     color: var(--color-exito);
     border-left: 1px solid var(--color-exito);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#contacto-formulario .mensaje-exito.error {
+    color: var(--color-error);
+    border-left-color: var(--color-error);
+}
+
+#contacto-formulario .mensaje-exito.enviando {
+    color: var(--color-texto-suave);
+    border-left-color: var(--color-oro);
 }
 
 /* ===== INFORMACIÓN, MAPA Y REDES ===== */

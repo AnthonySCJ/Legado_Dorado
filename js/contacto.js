@@ -3,8 +3,10 @@
 (function () {
     "use strict";
 
-    // Obtiene del DOM el formulario. Formspree muestra la confirmación del envío.
+    // Obtiene formulario y controles usados durante el envío asíncrono.
     const formularioContacto = document.getElementById("form-contacto");
+    const botonEnviar = formularioContacto?.querySelector("button[type=\"submit\"]");
+    const mensajeEstado = document.getElementById("mensaje-exito");
 
     if (!formularioContacto) return;
 
@@ -96,6 +98,16 @@
 
     // Registra qué campos ya utilizó el usuario para no mostrar errores antes de tiempo.
     const camposUsados = new Set();
+    let enviando = false;
+
+    function mostrarEstado(texto, tipo = "") {
+        if (!mensajeEstado) return;
+
+        mensajeEstado.textContent = texto;
+        mensajeEstado.classList.toggle("oculto", !texto);
+        mensajeEstado.classList.toggle("error", tipo === "error");
+        mensajeEstado.classList.toggle("enviando", tipo === "enviando");
+    }
 
     // Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
     function validarCampo(nombre) {
@@ -117,6 +129,7 @@
     // La validación en tiempo real ocurre al escribir y al salir de cada campo.
     Object.entries(camposContacto).forEach(([nombre, campo]) => {
         campo.addEventListener("input", () => {
+            mostrarEstado();
             camposUsados.add(campo.id);
             validarCampo(nombre);
         });
@@ -128,8 +141,11 @@
     });
 
     if (formularioContacto) {
-        // Los datos válidos siguen el POST nativo hacia el endpoint de Formspree.
-        formularioContacto.addEventListener("submit", (evento) => {
+        formularioContacto.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            if (enviando) return;
+
             let primerCampoInvalido = null;
 
             Object.entries(camposContacto).forEach(([nombre, campo]) => {
@@ -139,8 +155,44 @@
 
             // Lleva el foco al primer campo incorrecto para facilitar su corrección.
             if (primerCampoInvalido) {
-                evento.preventDefault();
                 primerCampoInvalido.focus();
+                return;
+            }
+
+            const endpoint = formularioContacto.getAttribute("action");
+            if (!endpoint) {
+                mostrarEstado("No se pudo preparar el envío. Inténtalo de nuevo.", "error");
+                return;
+            }
+
+            enviando = true;
+            if (botonEnviar) {
+                botonEnviar.disabled = true;
+                botonEnviar.textContent = "Enviando mensaje...";
+            }
+            mostrarEstado("Enviando mensaje...", "enviando");
+
+            try {
+                const respuesta = await fetch(endpoint, {
+                    method: formularioContacto.method.toUpperCase(),
+                    headers: { Accept: "application/json" },
+                    body: new FormData(formularioContacto)
+                });
+
+                if (!respuesta.ok) throw new Error("Formspree rechazó la solicitud");
+
+                formularioContacto.reset();
+                camposUsados.clear();
+                Object.values(camposContacto).forEach(limpiarError);
+                mostrarEstado("¡Mensaje enviado correctamente!");
+            } catch (error) {
+                mostrarEstado("No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.", "error");
+            } finally {
+                enviando = false;
+                if (botonEnviar) {
+                    botonEnviar.disabled = false;
+                    botonEnviar.textContent = "Enviar mensaje";
+                }
             }
         });
     }
