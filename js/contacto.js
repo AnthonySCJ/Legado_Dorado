@@ -7,6 +7,11 @@
     const formularioContacto = document.getElementById("form-contacto");
     const botonEnviar = formularioContacto?.querySelector("button[type=\"submit\"]");
     const mensajeEstado = document.getElementById("mensaje-exito");
+    const campoHoneypot = document.getElementById("sitio-web");
+    const controlesFormulario = formularioContacto
+        ? [...formularioContacto.querySelectorAll("input, textarea, button")]
+        : [];
+    const tiempoMaximoEnvio = 15000;
 
     if (!formularioContacto) return;
 
@@ -109,6 +114,20 @@
         mensajeEstado.classList.toggle("enviando", tipo === "enviando");
     }
 
+    function mensajeParaEstadoHTTP(estado) {
+        if (estado === 400 || estado === 422) return "El servicio rechazó los datos enviados. Revisa la información e inténtalo de nuevo.";
+        if (estado === 401 || estado === 403) return "El servicio no está autorizado. Contacta al responsable del sitio.";
+        if (estado === 429) return "Se alcanzó el límite temporal de envíos. Inténtalo más tarde.";
+        if ([500, 502, 503].includes(estado)) return "El servicio no está disponible temporalmente. Inténtalo más tarde.";
+        return "El servicio devolvió una respuesta inesperada. Inténtalo más tarde.";
+    }
+
+    function errorDeSolicitud(estado) {
+        const error = new Error("request-failed");
+        error.estado = estado;
+        return error;
+    }
+
     // Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
     function validarCampo(nombre) {
         const campo = camposContacto[nombre];
@@ -159,6 +178,13 @@
                 return;
             }
 
+            // El honeypot filtra bots básicos; la protección definitiva queda en el servidor.
+            const datos = new FormData(formularioContacto);
+            if (String(campoHoneypot?.value || datos.get("_gotcha") || "").trim()) {
+                mostrarEstado("No se pudo enviar el mensaje. Inténtalo de nuevo.", "error");
+                return;
+            }
+
             const endpoint = formularioContacto.getAttribute("action");
             if (!endpoint) {
                 mostrarEstado("No se pudo preparar el envío. Inténtalo de nuevo.", "error");
@@ -166,33 +192,53 @@
             }
 
             enviando = true;
+            formularioContacto.setAttribute("aria-busy", "true");
+            controlesFormulario.forEach((control) => { control.disabled = true; });
             if (botonEnviar) {
-                botonEnviar.disabled = true;
                 botonEnviar.textContent = "Enviando mensaje...";
             }
             mostrarEstado("Enviando mensaje...", "enviando");
+
+            const controlador = new AbortController();
+            const temporizador = setTimeout(() => controlador.abort(), tiempoMaximoEnvio);
 
             try {
                 const respuesta = await fetch(endpoint, {
                     method: formularioContacto.method.toUpperCase(),
                     headers: { Accept: "application/json" },
-                    body: new FormData(formularioContacto)
+                    body: datos,
+                    signal: controlador.signal
                 });
 
-                if (!respuesta.ok) throw new Error("Formspree rechazó la solicitud");
+                if (!respuesta.ok) throw errorDeSolicitud(respuesta.status);
+
+                try {
+                    await respuesta.json();
+                } catch (error) {
+                    error.codigo = "respuesta-inesperada";
+                    throw error;
+                }
 
                 formularioContacto.reset();
                 camposUsados.clear();
                 Object.values(camposContacto).forEach(limpiarError);
                 mostrarEstado("¡Mensaje enviado correctamente!");
             } catch (error) {
-                mostrarEstado("No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.", "error");
-            } finally {
-                enviando = false;
-                if (botonEnviar) {
-                    botonEnviar.disabled = false;
-                    botonEnviar.textContent = "Enviar mensaje";
+                if (error.name === "AbortError") {
+                    mostrarEstado("La solicitud tardó demasiado. Puede haber sido recibida; no se reintentará automáticamente.", "error");
+                } else if (Number.isInteger(error.estado)) {
+                    mostrarEstado(mensajeParaEstadoHTTP(error.estado), "error");
+                } else if (error.codigo === "respuesta-inesperada") {
+                    mostrarEstado("El servicio devolvió una respuesta inesperada. Inténtalo más tarde.", "error");
+                } else {
+                    mostrarEstado("No se pudo conectar con el servicio. Revisa tu conexión e inténtalo de nuevo.", "error");
                 }
+            } finally {
+                clearTimeout(temporizador);
+                enviando = false;
+                formularioContacto.removeAttribute("aria-busy");
+                controlesFormulario.forEach((control) => { control.disabled = false; });
+                if (botonEnviar) botonEnviar.textContent = "Enviar mensaje";
             }
         });
     }

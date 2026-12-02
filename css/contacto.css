@@ -134,6 +134,23 @@
     margin-top: var(--espacio-1);
 }
 
+#contacto-formulario .form-contacto :disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#contacto-formulario .campo-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 #contacto-formulario .mensaje-exito {
     margin: var(--espacio-3) 0 0;
     padding: var(--espacio-2) var(--espacio-3);

@@ -52,6 +52,11 @@
                         <span id="error-mensaje" class="mensaje-error oculto" aria-live="polite"></span>
                     </div>
 
+                    <div class="campo-honeypot" aria-hidden="true">
+                        <label for="sitio-web">No completar este campo</label>
+                        <input type="text" id="sitio-web" name="_gotcha" tabindex="-1" autocomplete="off" />
+                    </div>
+
                     <button type="submit" class="btn btn-primary">Enviar mensaje</button>
                     <p id="mensaje-exito" class="mensaje-exito oculto" role="status" aria-live="polite"></p>
                 </form>
