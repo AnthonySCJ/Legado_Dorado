@@ -43,6 +43,7 @@
 
 #historia .seccion-cabecera {
     max-width: 680px;
+    margin-bottom: var(--espacio-3);
 }
 
 #historia .seccion-cabecera h2 {
@@ -51,7 +52,7 @@
 
 #historia .historia-contenido {
     display: grid;
-    gap: var(--espacio-4);
+    gap: var(--espacio-3);
 }
 
 #historia .historia-texto,
@@ -65,7 +66,7 @@
 
 #historia .historia-texto p {
     color: var(--color-texto-suave);
-    line-height: 1.85;
+    line-height: 1.7;
 }
 
 #historia .historia-texto p:last-child {
@@ -80,15 +81,16 @@
 
 #historia .historia-imagen img {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: clamp(14rem, 65vw, 20rem);
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
 }
 
 /* ===== MISIÓN Y VISIÓN ===== */
 
 #mision .seccion-cabecera,
 #vision .seccion-cabecera {
-    margin-bottom: var(--espacio-3);
+    margin-bottom: var(--espacio-2);
 }
 
 #mision .seccion-cabecera h2,
@@ -99,7 +101,7 @@
 #mision .mision-contenido,
 #vision .vision-contenido {
     max-width: 720px;
-    padding-left: var(--espacio-3);
+    padding-left: var(--espacio-2);
     border-left: 1px solid var(--color-oro);
 }
 
@@ -107,8 +109,8 @@
 #vision .vision-contenido p {
     margin: 0;
     color: var(--color-texto-suave);
-    font-size: 1rem;
-    line-height: 1.85;
+    font-size: 0.95rem;
+    line-height: 1.7;
 }
 
 /* ===== VALORES ===== */
@@ -199,6 +201,27 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
         gap: var(--espacio-5);
+    }
+
+    #historia .historia-imagen img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    #mision .seccion-cabecera,
+    #vision .seccion-cabecera {
+        margin-bottom: var(--espacio-3);
+    }
+
+    #mision .mision-contenido,
+    #vision .vision-contenido {
+        padding-left: var(--espacio-3);
+    }
+
+    #mision .mision-contenido p,
+    #vision .vision-contenido p {
+        font-size: 1rem;
+        line-height: 1.85;
     }
 
     #historia .historia-imagen {
