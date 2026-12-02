@@ -3,9 +3,8 @@
 (function () {
     "use strict";
 
-    // Obtiene del DOM el formulario y el mensaje de éxito.
+    // Obtiene del DOM el formulario. Formspree muestra la confirmación del envío.
     const formularioContacto = document.getElementById("form-contacto");
-    const mensajeExito = document.getElementById("mensaje-exito");
 
     if (!formularioContacto) return;
 
@@ -98,22 +97,6 @@
     // Registra qué campos ya utilizó el usuario para no mostrar errores antes de tiempo.
     const camposUsados = new Set();
 
-    // Oculta la confirmación cuando el usuario vuelve a completar el formulario.
-    function ocultarMensajeExito() {
-        if (!mensajeExito) return;
-
-        mensajeExito.textContent = "";
-        mensajeExito.classList.add("oculto");
-    }
-
-    // Muestra una confirmación local; no significa que se haya enviado el mensaje.
-    function mostrarMensajeExito() {
-        if (!mensajeExito) return;
-
-        mensajeExito.textContent = "¡Gracias! Tus datos se han validado correctamente.";
-        mensajeExito.classList.remove("oculto");
-    }
-
     // Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
     function validarCampo(nombre) {
         const campo = camposContacto[nombre];
@@ -134,7 +117,6 @@
     // La validación en tiempo real ocurre al escribir y al salir de cada campo.
     Object.entries(camposContacto).forEach(([nombre, campo]) => {
         campo.addEventListener("input", () => {
-            ocultarMensajeExito();
             camposUsados.add(campo.id);
             validarCampo(nombre);
         });
@@ -146,12 +128,8 @@
     });
 
     if (formularioContacto) {
-        // Esta validación es local: no transmite información a un servidor.
+        // Los datos válidos siguen el POST nativo hacia el endpoint de Formspree.
         formularioContacto.addEventListener("submit", (evento) => {
-            // Evita el envío predeterminado y la recarga de la página.
-            evento.preventDefault();
-            ocultarMensajeExito();
-
             let primerCampoInvalido = null;
 
             Object.entries(camposContacto).forEach(([nombre, campo]) => {
@@ -161,15 +139,9 @@
 
             // Lleva el foco al primer campo incorrecto para facilitar su corrección.
             if (primerCampoInvalido) {
+                evento.preventDefault();
                 primerCampoInvalido.focus();
-                return;
             }
-
-            // Si todo es válido, limpia el formulario y restablece sus estados.
-            formularioContacto.reset();
-            camposUsados.clear();
-            Object.values(camposContacto).forEach(limpiarError);
-            mostrarMensajeExito();
         });
     }
 })();
