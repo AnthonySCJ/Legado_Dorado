@@ -121,13 +121,13 @@
 
 #valores .valores-bloques {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--espacio-3);
 }
 
 #valores .valor {
     min-width: 0;
-    padding: var(--espacio-3) 0;
+    padding: var(--espacio-2) 0;
     border-top: 1px solid var(--color-oro);
     border-bottom: 1px solid var(--color-borde);
 }
@@ -135,14 +135,14 @@
 #valores .valor h3 {
     margin-bottom: var(--espacio-1);
     color: var(--color-texto);
-    font-size: 1.45rem;
+    font-size: 1.3rem;
 }
 
 #valores .valor p {
     margin: 0;
     color: var(--color-texto-suave);
     font-size: 0.9rem;
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 /* ===== GALERÍA ===== */
@@ -154,7 +154,7 @@
 
 #galeria .galeria {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
     gap: var(--espacio-3);
 }
 
@@ -170,6 +170,7 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center;
     transition: transform var(--transicion);
 }
 
@@ -180,10 +181,11 @@
 #galeria .galeria-item figcaption {
     padding: var(--espacio-2) var(--espacio-2) var(--espacio-3);
     font-family: var(--fuente-titulos);
-    font-size: 1.25rem;
+    font-size: clamp(1.1rem, 3.5vw, 1.25rem);
     line-height: 1.2;
     color: var(--color-texto);
     background-color: var(--color-fondo-claro);
+    overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
@@ -229,12 +231,23 @@
     }
 
     #valores .valores-bloques {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--espacio-4) var(--espacio-3);
     }
 
     #galeria .galeria {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--espacio-3);
+    }
+
+    #valores .valor {
+        padding: var(--espacio-3) 0;
+    }
+
+    #valores .valor h3 {
+        font-size: 1.45rem;
+    }
+
+    #valores .valor p {
+        line-height: 1.65;
     }
 }
 
@@ -258,12 +271,11 @@
     }
 
     #valores .valores-bloques {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--espacio-5) var(--espacio-3);
     }
 
     #galeria .galeria {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--espacio-3);
     }
 }
 
@@ -277,6 +289,6 @@
     }
 
     #galeria .galeria {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--espacio-3);
     }
 }
