@@ -46,7 +46,7 @@
 #contacto-formulario .contacto-layout {
     display: grid;
     min-width: 0;
-    gap: var(--espacio-5);
+    gap: var(--espacio-4);
 }
 
 #contacto-formulario .form-contacto,
@@ -55,7 +55,8 @@
 }
 
 #contacto-formulario .form-contacto {
-    padding: var(--espacio-3);
+    width: 100%;
+    padding: var(--espacio-2);
     background-color: var(--color-fondo-claro);
     border: 1px solid var(--color-borde);
 }
@@ -76,9 +77,13 @@
 
 #contacto-formulario .campo input,
 #contacto-formulario .campo textarea {
+    display: block;
     width: 100%;
+    min-width: 0;
     min-height: 3rem;
     padding: 0.8rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
     background-color: var(--color-fondo);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
@@ -86,7 +91,7 @@
 }
 
 #contacto-formulario .campo textarea {
-    min-height: 9rem;
+    min-height: clamp(8rem, 35vw, 9rem);
     resize: vertical;
 }
 
@@ -119,6 +124,8 @@
     display: block;
     min-height: 1.2rem;
     margin-top: 0.35rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 #contacto-formulario .form-contacto button {
