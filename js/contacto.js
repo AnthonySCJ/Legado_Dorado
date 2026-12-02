@@ -7,11 +7,36 @@
     const formularioContacto = document.getElementById("form-contacto");
     const botonEnviar = formularioContacto?.querySelector("button[type=\"submit\"]");
     const mensajeEstado = document.getElementById("mensaje-exito");
+    const enlaceWhatsAppContacto = document.querySelector("[data-whatsapp-contacto]");
     const campoHoneypot = document.getElementById("sitio-web");
     const controlesFormulario = formularioContacto
         ? [...formularioContacto.querySelectorAll("input, textarea, button")]
         : [];
     const tiempoMaximoEnvio = 15000;
+
+    const mensajeWhatsAppContacto = "Hola, Legado Dorado. Me gustaría recibir más información sobre sus productos.";
+
+    function configurarEnlaceWhatsAppContacto() {
+        if (!enlaceWhatsAppContacto) return;
+
+        try {
+            if (typeof crearEnlaceWhatsApp === "function") {
+                enlaceWhatsAppContacto.href = crearEnlaceWhatsApp(mensajeWhatsAppContacto);
+                enlaceWhatsAppContacto.target = "_blank";
+                enlaceWhatsAppContacto.rel = "noopener noreferrer";
+                return;
+            }
+        } catch (error) {
+            // Usa el enlace de información si la configuración compartida no está disponible.
+        }
+
+        enlaceWhatsAppContacto.href = "#informacion-contacto";
+        enlaceWhatsAppContacto.removeAttribute("target");
+        enlaceWhatsAppContacto.removeAttribute("rel");
+        enlaceWhatsAppContacto.setAttribute("aria-label", "Ver información de contacto");
+    }
+
+    configurarEnlaceWhatsAppContacto();
 
     if (!formularioContacto) return;
 
