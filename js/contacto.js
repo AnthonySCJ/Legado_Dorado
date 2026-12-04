@@ -3,9 +3,40 @@
 (function () {
     "use strict";
 
-    // Obtiene del DOM el formulario y el mensaje de éxito.
+    // Obtiene formulario y controles usados durante el envío asíncrono.
     const formularioContacto = document.getElementById("form-contacto");
-    const mensajeExito = document.getElementById("mensaje-exito");
+    const botonEnviar = formularioContacto?.querySelector("button[type=\"submit\"]");
+    const mensajeEstado = document.getElementById("mensaje-exito");
+    const enlaceWhatsAppContacto = document.querySelector("[data-whatsapp-contacto]");
+    const campoHoneypot = document.getElementById("sitio-web");
+    const controlesFormulario = formularioContacto
+        ? [...formularioContacto.querySelectorAll("input, textarea, button")]
+        : [];
+    const tiempoMaximoEnvio = 15000;
+
+    const mensajeWhatsAppContacto = "Hola, Legado Dorado. Me gustaría recibir más información sobre sus productos.";
+
+    function configurarEnlaceWhatsAppContacto() {
+        if (!enlaceWhatsAppContacto) return;
+
+        try {
+            if (typeof crearEnlaceWhatsApp === "function") {
+                enlaceWhatsAppContacto.href = crearEnlaceWhatsApp(mensajeWhatsAppContacto);
+                enlaceWhatsAppContacto.target = "_blank";
+                enlaceWhatsAppContacto.rel = "noopener noreferrer";
+                return;
+            }
+        } catch (error) {
+            // Usa el enlace de información si la configuración compartida no está disponible.
+        }
+
+        enlaceWhatsAppContacto.href = "#informacion-contacto";
+        enlaceWhatsAppContacto.removeAttribute("target");
+        enlaceWhatsAppContacto.removeAttribute("rel");
+        enlaceWhatsAppContacto.setAttribute("aria-label", "Ver información de contacto");
+    }
+
+    configurarEnlaceWhatsAppContacto();
 
     if (!formularioContacto) return;
 
@@ -97,21 +128,29 @@
 
     // Registra qué campos ya utilizó el usuario para no mostrar errores antes de tiempo.
     const camposUsados = new Set();
+    let enviando = false;
 
-    // Oculta la confirmación cuando el usuario vuelve a completar el formulario.
-    function ocultarMensajeExito() {
-        if (!mensajeExito) return;
+    function mostrarEstado(texto, tipo = "") {
+        if (!mensajeEstado) return;
 
-        mensajeExito.textContent = "";
-        mensajeExito.classList.add("oculto");
+        mensajeEstado.textContent = texto;
+        mensajeEstado.classList.toggle("oculto", !texto);
+        mensajeEstado.classList.toggle("error", tipo === "error");
+        mensajeEstado.classList.toggle("enviando", tipo === "enviando");
     }
 
-    // Muestra una confirmación local; no significa que se haya enviado el mensaje.
-    function mostrarMensajeExito() {
-        if (!mensajeExito) return;
+    function mensajeParaEstadoHTTP(estado) {
+        if (estado === 400 || estado === 422) return "El servicio rechazó los datos enviados. Revisa la información e inténtalo de nuevo.";
+        if (estado === 401 || estado === 403) return "El servicio no está autorizado. Contacta al responsable del sitio.";
+        if (estado === 429) return "Se alcanzó el límite temporal de envíos. Inténtalo más tarde.";
+        if ([500, 502, 503].includes(estado)) return "El servicio no está disponible temporalmente. Inténtalo más tarde.";
+        return "El servicio devolvió una respuesta inesperada. Inténtalo más tarde.";
+    }
 
-        mensajeExito.textContent = "¡Gracias! Tus datos se han validado correctamente.";
-        mensajeExito.classList.remove("oculto");
+    function errorDeSolicitud(estado) {
+        const error = new Error("request-failed");
+        error.estado = estado;
+        return error;
     }
 
     // Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
@@ -134,7 +173,7 @@
     // La validación en tiempo real ocurre al escribir y al salir de cada campo.
     Object.entries(camposContacto).forEach(([nombre, campo]) => {
         campo.addEventListener("input", () => {
-            ocultarMensajeExito();
+            mostrarEstado();
             camposUsados.add(campo.id);
             validarCampo(nombre);
         });
@@ -146,11 +185,10 @@
     });
 
     if (formularioContacto) {
-        // Esta validación es local: no transmite información a un servidor.
-        formularioContacto.addEventListener("submit", (evento) => {
-            // Evita el envío predeterminado y la recarga de la página.
+        formularioContacto.addEventListener("submit", async (evento) => {
             evento.preventDefault();
-            ocultarMensajeExito();
+
+            if (enviando) return;
 
             let primerCampoInvalido = null;
 
@@ -165,11 +203,68 @@
                 return;
             }
 
-            // Si todo es válido, limpia el formulario y restablece sus estados.
-            formularioContacto.reset();
-            camposUsados.clear();
-            Object.values(camposContacto).forEach(limpiarError);
-            mostrarMensajeExito();
+            // El honeypot filtra bots básicos; la protección definitiva queda en el servidor.
+            const datos = new FormData(formularioContacto);
+            if (String(campoHoneypot?.value || datos.get("_gotcha") || "").trim()) {
+                mostrarEstado("No se pudo enviar el mensaje. Inténtalo de nuevo.", "error");
+                return;
+            }
+
+            const endpoint = formularioContacto.getAttribute("action");
+            if (!endpoint) {
+                mostrarEstado("No se pudo preparar el envío. Inténtalo de nuevo.", "error");
+                return;
+            }
+
+            enviando = true;
+            formularioContacto.setAttribute("aria-busy", "true");
+            controlesFormulario.forEach((control) => { control.disabled = true; });
+            if (botonEnviar) {
+                botonEnviar.textContent = "Enviando mensaje...";
+            }
+            mostrarEstado("Enviando mensaje...", "enviando");
+
+            const controlador = new AbortController();
+            const temporizador = setTimeout(() => controlador.abort(), tiempoMaximoEnvio);
+
+            try {
+                const respuesta = await fetch(endpoint, {
+                    method: formularioContacto.method.toUpperCase(),
+                    headers: { Accept: "application/json" },
+                    body: datos,
+                    signal: controlador.signal
+                });
+
+                if (!respuesta.ok) throw errorDeSolicitud(respuesta.status);
+
+                try {
+                    await respuesta.json();
+                } catch (error) {
+                    error.codigo = "respuesta-inesperada";
+                    throw error;
+                }
+
+                formularioContacto.reset();
+                camposUsados.clear();
+                Object.values(camposContacto).forEach(limpiarError);
+                mostrarEstado("¡Mensaje enviado correctamente!");
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    mostrarEstado("La solicitud tardó demasiado. Puede haber sido recibida; no se reintentará automáticamente.", "error");
+                } else if (Number.isInteger(error.estado)) {
+                    mostrarEstado(mensajeParaEstadoHTTP(error.estado), "error");
+                } else if (error.codigo === "respuesta-inesperada") {
+                    mostrarEstado("El servicio devolvió una respuesta inesperada. Inténtalo más tarde.", "error");
+                } else {
+                    mostrarEstado("No se pudo conectar con el servicio. Revisa tu conexión e inténtalo de nuevo.", "error");
+                }
+            } finally {
+                clearTimeout(temporizador);
+                enviando = false;
+                formularioContacto.removeAttribute("aria-busy");
+                controlesFormulario.forEach((control) => { control.disabled = false; });
+                if (botonEnviar) botonEnviar.textContent = "Enviar mensaje";
+            }
         });
     }
 })();

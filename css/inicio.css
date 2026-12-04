@@ -167,7 +167,7 @@
 
 .slide img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 7;
     object-fit: cover;
 }
 
@@ -340,6 +340,11 @@
     .carrusel-btn-siguiente {
         right: 1.5rem;
     }
+
+    .carrusel {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 }
 
 /* ===== PANTALLA ANCHA ===== */
@@ -354,6 +359,6 @@
     }
 
     .slide img {
-        max-height: 640px;
+        max-height: 100vh;
     }
 }

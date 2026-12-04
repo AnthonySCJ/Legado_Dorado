@@ -413,3 +413,8 @@
 html {
     scroll-padding-top: 5rem;
 }
+
+.footer-columna li:has(a[href^="tel:"]),
+.footer-columna li:has(a[href*="wa.me"]) {
+    white-space: nowrap;
+}

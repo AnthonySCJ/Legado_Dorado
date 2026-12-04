@@ -15,10 +15,11 @@
 #encabezado-contacto h1 {
     margin-bottom: var(--espacio-2);
     font-family: var(--fuente-titulos);
-    font-size: clamp(3.2rem, 15vw, 5.8rem);
+    font-size: clamp(2.8rem, 14vw, 5.6rem);
     font-weight: 400;
-    line-height: 0.95;
+    line-height: 1;
     letter-spacing: -0.04em;
+    overflow-wrap: break-word;
 }
 
 #encabezado-contacto h1::after {
@@ -26,13 +27,13 @@
     display: block;
     width: 3rem;
     height: 1px;
-    margin-top: var(--espacio-3);
+    margin-top: var(--espacio-2);
     background-color: var(--color-oro);
 }
 
 #encabezado-contacto .container > p:last-child {
     max-width: 520px;
-    margin-bottom: 0;
+    margin: 0;
     color: var(--color-texto-suave);
 }
 
@@ -45,7 +46,7 @@
 #contacto-formulario .contacto-layout {
     display: grid;
     min-width: 0;
-    gap: var(--espacio-5);
+    gap: var(--espacio-4);
 }
 
 #contacto-formulario .form-contacto,
@@ -54,7 +55,8 @@
 }
 
 #contacto-formulario .form-contacto {
-    padding: var(--espacio-3);
+    width: 100%;
+    padding: var(--espacio-2);
     background-color: var(--color-fondo-claro);
     border: 1px solid var(--color-borde);
 }
@@ -75,9 +77,13 @@
 
 #contacto-formulario .campo input,
 #contacto-formulario .campo textarea {
+    display: block;
     width: 100%;
+    min-width: 0;
     min-height: 3rem;
     padding: 0.8rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
     background-color: var(--color-fondo);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
@@ -85,7 +91,7 @@
 }
 
 #contacto-formulario .campo textarea {
-    min-height: 9rem;
+    min-height: clamp(8rem, 35vw, 9rem);
     resize: vertical;
 }
 
@@ -118,6 +124,8 @@
     display: block;
     min-height: 1.2rem;
     margin-top: 0.35rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 #contacto-formulario .form-contacto button {
@@ -126,11 +134,40 @@
     margin-top: var(--espacio-1);
 }
 
+#contacto-formulario .form-contacto :disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#contacto-formulario .campo-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 #contacto-formulario .mensaje-exito {
     margin: var(--espacio-3) 0 0;
     padding: var(--espacio-2) var(--espacio-3);
     color: var(--color-exito);
     border-left: 1px solid var(--color-exito);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#contacto-formulario .mensaje-exito.error {
+    color: var(--color-error);
+    border-left-color: var(--color-error);
+}
+
+#contacto-formulario .mensaje-exito.enviando {
+    color: var(--color-texto-suave);
+    border-left-color: var(--color-oro);
 }
 
 /* ===== INFORMACIÓN, MAPA Y REDES ===== */
@@ -138,7 +175,7 @@
 #contacto-formulario .contacto-informacion {
     display: grid;
     align-content: start;
-    gap: var(--espacio-4);
+    gap: var(--espacio-3);
 }
 
 #contacto-formulario .bloque-contacto,
@@ -154,7 +191,7 @@
 #contacto-formulario #mapa-contacto h2,
 #contacto-formulario #redes-contacto h2 {
     margin-bottom: var(--espacio-2);
-    font-size: 1.8rem;
+    font-size: clamp(1.45rem, 6vw, 1.8rem);
 }
 
 #contacto-formulario .bloque-contacto p,
@@ -168,6 +205,12 @@
     align-items: flex-start;
     gap: var(--espacio-2);
     margin-bottom: var(--espacio-2);
+    line-height: 1.55;
+}
+
+#contacto-formulario .bloque-contacto p > span:not(.icono-contacto) {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #contacto-formulario .bloque-contacto p:last-child {
@@ -196,7 +239,7 @@
 #contacto-formulario .mapa-marco {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: clamp(13rem, 48vw, 22rem);
     overflow: hidden;
     background-color: var(--color-arena);
     border: 1px solid var(--color-borde);
@@ -219,12 +262,19 @@
     list-style: none;
 }
 
+#contacto-formulario .redes-lista li {
+    min-width: 0;
+    flex: 1 1 10rem;
+}
+
 #contacto-formulario .red-social {
     display: inline-flex;
     align-items: center;
     gap: var(--espacio-2);
-    min-width: min(10rem, 100%);
-    padding: var(--espacio-2);
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
     color: var(--color-texto-suave);
     border: 1px solid var(--color-borde);
     transition: border-color var(--transicion), color var(--transicion), transform var(--transicion);
@@ -245,6 +295,11 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.5;
+}
+
+#contacto-formulario .red-social span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #contacto-formulario .red-social small {
@@ -272,6 +327,10 @@
     #contacto-formulario .red-social {
         min-width: 11rem;
     }
+
+    #contacto-formulario .contacto-informacion {
+        gap: var(--espacio-4);
+    }
 }
 
 @media (min-width: 1025px) {
@@ -289,6 +348,7 @@
     }
 
     #contacto-formulario .mapa-marco {
+        height: auto;
         aspect-ratio: 16 / 9;
     }
 }
@@ -301,4 +361,29 @@
     #contacto-formulario .form-contacto {
         padding: var(--espacio-5);
     }
+}
+
+/* Botones flotantes: separación segura solo en Contacto. */
+@media (max-width: 1024px) {
+    #contacto-formulario .contacto-layout {
+        padding-bottom: 4rem;
+    }
+}
+
+body[data-pagina="contacto"] .btn-whatsapp {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    min-width: 44px;
+    min-height: 44px;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+body[data-pagina="contacto"] .btn-subir {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
+    min-width: 44px;
+    min-height: 44px;
 }
