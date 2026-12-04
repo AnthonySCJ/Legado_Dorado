@@ -69,10 +69,6 @@
     border-bottom: none;
 }
 
-.blog-articulo > * {
-    max-width: 40rem;
-}
-
 .blog-articulo h2 {
     margin-bottom: var(--espacio-2);
     font-size: clamp(1.8rem, 4vw, 2.5rem);
