@@ -113,12 +113,12 @@ p {
 
 
 .seccion {
-    padding: var(--espacio-5) 0;
+    padding-block: var(--espacio-5);
 }
 
 @media (min-width: 1025px) {
     .seccion {
-        padding: var(--espacio-6) 0;
+        padding-block: var(--espacio-6);
     }
 }
 

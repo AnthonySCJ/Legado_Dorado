@@ -9,6 +9,71 @@
     gap: var(--espacio-4);
 }
 
+@media (max-width: 767px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 2rem 1.5rem 3rem;
+        gap: 2rem;
+    }
+
+    .hero-texto,
+    .hero-imagenes {
+        min-width: 0;
+    }
+
+    .hero .eyebrow {
+        margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+        margin-bottom: 1rem;
+        font-size: clamp(2.25rem, 8.5vw, 3rem);
+    }
+
+    .hero-descripcion {
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .hero-botones {
+        margin-top: 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .hero-datos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.5rem, 2.5vw, 0.75rem);
+        margin-top: 1.75rem;
+        padding-top: 1.25rem;
+    }
+
+    .hero-datos li {
+        min-width: 0;
+        gap: 0.25rem;
+    }
+
+    .hero-datos strong {
+        font-size: clamp(0.95rem, 4.2vw, 1.3rem);
+        line-height: 1.2;
+    }
+
+    .btn-whatsapp {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.75rem 1.1rem;
+        font-size: 0.7rem;
+    }
+
+    .btn-subir {
+        right: 1rem;
+        bottom: 4.5rem;
+    }
+
+    .footer-sitio {
+        padding-bottom: 4rem;
+    }
+}
+
 .hero-descripcion {
     max-width: 460px;
     font-size: 1.05rem;
@@ -28,7 +93,7 @@
 
 .hero-datos {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--espacio-2);
     margin-top: var(--espacio-4);
     padding-top: var(--espacio-3);
@@ -39,6 +104,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    min-width: 0;
 }
 
 .hero-datos strong {
@@ -82,6 +148,7 @@
     position: absolute;
     left: 0.75rem;
     bottom: 4rem;
+    max-width: calc(100% - 1.5rem);
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
@@ -112,7 +179,7 @@
 
 .categorias {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--espacio-2);
 }
 
@@ -291,6 +358,7 @@
 @media (min-width: 768px) {
     .hero-botones {
         flex-direction: row;
+        flex-wrap: wrap;
     }
 
     .hero-botones .btn {
@@ -298,12 +366,12 @@
     }
 
     .categorias {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .ventajas,
     .testimonios {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .slide img {
@@ -315,13 +383,35 @@
     }
 }
 
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: var(--espacio-4);
+        padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .hero-texto,
+    .hero-imagenes {
+        min-width: 0;
+    }
+
+    .hero-datos {
+        gap: var(--espacio-3);
+    }
+}
+
 /* ===== ESCRITORIO ===== */
 
 @media (min-width: 1025px) {
     .hero {
-        grid-template-columns: 1.1fr 1fr;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
         align-items: center;
         gap: var(--espacio-5);
+    }
+
+    .hero-texto,
+    .hero-imagenes {
+        min-width: 0;
     }
 
     .hero-img-principal {
