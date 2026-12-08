@@ -1,9 +1,6 @@
-// Dueño: Jhoel · Validación del formulario de contacto.
-
 (function () {
     "use strict";
 
-    // Obtiene formulario y controles usados durante el envío asíncrono.
     const formularioContacto = document.getElementById("form-contacto");
     const botonEnviar = formularioContacto?.querySelector("button[type=\"submit\"]");
     const mensajeEstado = document.getElementById("mensaje-exito");
@@ -27,7 +24,6 @@
                 return;
             }
         } catch (error) {
-            // Usa el enlace de información si la configuración compartida no está disponible.
         }
 
         enlaceWhatsAppContacto.href = "#informacion-contacto";
@@ -40,7 +36,7 @@
 
     if (!formularioContacto) return;
 
-    // Guarda referencias a los campos para validarlos sin buscar el DOM repetidamente.
+    
     const camposContacto = {
         nombre: document.getElementById("nombre-completo"),
         correo: document.getElementById("correo-electronico"),
@@ -48,7 +44,6 @@
         mensaje: document.getElementById("mensaje")
     };
 
-    // Muestra el error, marca el campo y actualiza su estado accesible.
     function mostrarError(campo, mensaje) {
         const contenedor = campo.closest(".campo");
         const error = document.getElementById(`error-${campo.id}`);
@@ -59,7 +54,6 @@
         error.classList.remove("oculto");
     }
 
-    // Oculta el error y restaura el estado visual y accesible del campo.
     function limpiarError(campo) {
         const contenedor = campo.closest(".campo");
         const error = document.getElementById(`error-${campo.id}`);
@@ -70,7 +64,6 @@
         error.classList.add("oculto");
     }
 
-    // Valida nombre completo: longitud, letras y caracteres habituales de nombres.
     function validarNombre(valor) {
         const nombre = valor.trim();
 
@@ -84,10 +77,8 @@
         return "";
     }
 
-    // Valida que el correo tenga texto, usuario, arroba, dominio y extensión.
     function validarCorreo(valor) {
         const correo = valor.trim();
-        // La expresión rechaza espacios y exige una estructura básica de correo.
         const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
         if (!correo) return "Escribe tu correo electrónico.";
@@ -96,7 +87,6 @@
         return "";
     }
 
-    // Valida teléfonos hondureños de ocho dígitos, con guion y prefijo +504 opcionales.
     function validarTelefono(valor) {
         const telefono = valor.trim();
         const formatoTelefono = /^(?:\+?504[\s-]?)?\d{4}[\s-]?\d{4}$/;
@@ -107,7 +97,6 @@
         return "";
     }
 
-    // Valida que el mensaje no esté vacío y tenga entre 10 y 500 caracteres.
     function validarMensaje(valor) {
         const mensaje = valor.trim();
 
@@ -118,7 +107,6 @@
         return "";
     }
 
-    // Relaciona cada campo con la función que valida su contenido.
     const validadoresContacto = {
         nombre: validarNombre,
         correo: validarCorreo,
@@ -126,7 +114,6 @@
         mensaje: validarMensaje
     };
 
-    // Registra qué campos ya utilizó el usuario para no mostrar errores antes de tiempo.
     const camposUsados = new Set();
     let enviando = false;
 
@@ -153,7 +140,6 @@
         return error;
     }
 
-    // Ejecuta el validador correspondiente y muestra o elimina su mensaje de error.
     function validarCampo(nombre) {
         const campo = camposContacto[nombre];
 
@@ -170,7 +156,6 @@
         return true;
     }
 
-    // La validación en tiempo real ocurre al escribir y al salir de cada campo.
     Object.entries(camposContacto).forEach(([nombre, campo]) => {
         campo.addEventListener("input", () => {
             mostrarEstado();
@@ -197,13 +182,11 @@
                 if (!validarCampo(nombre)) primerCampoInvalido ??= campo;
             });
 
-            // Lleva el foco al primer campo incorrecto para facilitar su corrección.
             if (primerCampoInvalido) {
                 primerCampoInvalido.focus();
                 return;
             }
 
-            // El honeypot filtra bots básicos; la protección definitiva queda en el servidor.
             const datos = new FormData(formularioContacto);
             if (String(campoHoneypot?.value || datos.get("_gotcha") || "").trim()) {
                 mostrarEstado("No se pudo enviar el mensaje. Inténtalo de nuevo.", "error");

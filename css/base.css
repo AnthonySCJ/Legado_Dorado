@@ -1,8 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap");
-/* ---------- 1. VARIABLES ----------*/
    
 :root {
-    /* Colores*/
     --color-fondo: #EFE7DD;          
     --color-fondo-claro: #F6F1E9;    
     --color-texto: #3A2E2A;          
@@ -14,11 +12,9 @@
     --color-error: #A23B3B;
     --color-exito: #4B7A4B;
 
-    /* Tipografías */
     --fuente-titulos: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     --fuente-texto: "Inter", Arial, Helvetica, sans-serif;
 
-    /* Espacios y formas */
     --espacio-1: 0.5rem;
     --espacio-2: 1rem;
     --espacio-3: 1.5rem;

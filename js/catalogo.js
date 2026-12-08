@@ -1,5 +1,3 @@
-// Dueño: Kevin · Catálogo: filtros, búsqueda y orden.
-
 (function () {
     "use strict";
 
@@ -17,7 +15,6 @@
 
     if (!contenedor) return;
 
-    /* ---------- Pintar ---------- */
 
     function mostrarProductos(lista) {
         contenedor.innerHTML = lista.map(crearTarjetaProducto).join("");
@@ -29,7 +26,6 @@
         sinResultados.classList.toggle("oculto", lista.length !== 0);
     }
 
-    /* ---------- Validación del rango de precio ---------- */
 
     function mostrarErrorPrecio(mensaje) {
         errorPrecio.textContent = mensaje;
@@ -39,7 +35,6 @@
         });
     }
 
-    /* Devuelve { minimo, maximo } o null si el rango no es válido (y muestra el motivo). */
     function leerRangoPrecio() {
         const minimo = precioMin.value === "" ? 0 : Number(precioMin.value);
         const maximo = precioMax.value === "" ? Infinity : Number(precioMax.value);
@@ -57,7 +52,6 @@
         return mensaje ? null : { minimo, maximo };
     }
 
-    /* ---------- Orden y filtros ---------- */
 
     function ordenarProductos(lista) {
         const copia = [...lista];
@@ -77,7 +71,7 @@
 
     function aplicarFiltros() {
         const rango = leerRangoPrecio();
-        if (!rango) return; // rango inválido: se muestra el error y no se actualiza la lista
+        if (!rango) return; 
 
         const categoria = filtroCategoria.value;
         const material = filtroMaterial.value;
@@ -101,17 +95,13 @@
         aplicarFiltros();
     }
 
-    /* ---------- Eventos ---------- */
-
     activarBotonesAgregar(contenedor);
 
     [filtroCategoria, filtroMaterial, orden].forEach((campo) => campo.addEventListener("change", aplicarFiltros));
     [precioMin, precioMax, buscador].forEach((campo) => campo.addEventListener("input", aplicarFiltros));
     btnLimpiar.addEventListener("click", limpiarFiltros);
 
-    /* ---------- Inicio ---------- */
 
-    // Los enlaces del inicio mandan catalogo.html?categoria=anillos
     const categoriaURL = obtenerParametroURL("categoria");
     if (categoriaURL) {
         filtroCategoria.value = categoriaURL;

@@ -1,8 +1,3 @@
-/* css/nosotros.css
-   Estilos exclusivos de la página Nosotros. */
-
-/* ===== ENCABEZADO ===== */
-
 #encabezado-nosotros {
     position: relative;
     background-color: var(--color-fondo);
@@ -39,7 +34,6 @@
     background-color: var(--color-oro);
 }
 
-/* ===== HISTORIA ===== */
 
 #historia .seccion-cabecera {
     max-width: 680px;
@@ -86,7 +80,6 @@
     object-fit: contain;
 }
 
-/* ===== MISIÓN Y VISIÓN ===== */
 
 #mision .seccion-cabecera,
 #vision .seccion-cabecera {
@@ -113,7 +106,6 @@
     line-height: 1.7;
 }
 
-/* ===== VALORES ===== */
 
 #valores .seccion-cabecera {
     margin-bottom: var(--espacio-4);
@@ -145,7 +137,6 @@
     line-height: 1.55;
 }
 
-/* ===== GALERÍA ===== */
 
 #galeria .seccion-cabecera p {
     max-width: 560px;
@@ -293,7 +284,6 @@
     }
 }
 
-/* Botones flotantes: separación segura solo en Nosotros. */
 body[data-pagina="nosotros"] .btn-whatsapp {
     right: max(1rem, env(safe-area-inset-right));
     bottom: max(1rem, env(safe-area-inset-bottom));

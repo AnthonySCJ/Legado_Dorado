@@ -1,10 +1,3 @@
-/* css/componentes.css
-   Dueño: Ernesto
-   Estilos del navbar, footer y botones flotantes. */
-
-
-/* ===== NAVBAR ===== */
-
 .navbar {
     position: relative;
     background-color: var(--color-fondo);
@@ -76,8 +69,6 @@
     transform: scaleX(1);
 }
 
-/* ===== CONTADOR DEL CARRITO ===== */
-
 .carrito-contador {
     display: inline-block;
     min-width: 1.4rem;
@@ -91,8 +82,6 @@
     background-color: var(--color-oro);
     border-radius: 1rem;
 }
-
-/* ===== BOTÓN HAMBURGUESA ===== */
 
 .btn-menu {
     display: none;
@@ -113,8 +102,6 @@
     height: 2px;
     background-color: var(--color-texto);
 }
-
-/* ===== MENÚ RESPONSIVE ===== */
 
 @media (max-width: 1024px) {
     .btn-menu {
@@ -155,8 +142,6 @@
     }
 }
 
-/* ===== ENLACE ACTIVO ===== */
-
 .menu a.activo {
     color: var(--color-oro);
 }
@@ -164,8 +149,6 @@
 .menu a.activo::after {
     transform: scaleX(1);
 }
-
-/* ===== FOOTER ===== */
 
 .footer-sitio {
     margin-top: var(--espacio-5);
@@ -253,7 +236,6 @@
     transition: color var(--transicion);
 }
 
-/* Tablet: 2 columnas */
 @media (min-width: 768px) {
     .footer-contenido {
         grid-template-columns: 1fr 1fr;
@@ -271,7 +253,6 @@
     }
 }
 
-/* Escritorio: 4 columnas */
 @media (min-width: 1025px) {
     .footer-contenido {
         grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
@@ -279,7 +260,6 @@
     }
 }
 
-/* ----- Preguntas frecuentes en el footer ----- */
 
 .footer-faq-contenido {
     padding-top: var(--espacio-4);
@@ -309,12 +289,10 @@
     transition: color var(--transicion);
 }
 
-/* Se oculta el triángulo por defecto del navegador */
 .footer-pregunta summary::-webkit-details-marker {
     display: none;
 }
 
-/* Indicador + / − */
 .footer-pregunta summary::after {
     content: "+";
     flex-shrink: 0;
@@ -361,7 +339,6 @@
     text-decoration: underline;
 }
 
-/* ===== BOTONES FLOTANTES (WhatsApp y volver arriba) ===== */
 
 .btn-whatsapp,
 .btn-subir {
@@ -402,7 +379,6 @@
     border-radius: 50%;
 }
 
-/* ===== NAVBAR FIJO ===== */
 
 #navbar {
     position: sticky;

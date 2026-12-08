@@ -1,5 +1,3 @@
-//Funciones del carrito
-
 const CARRITO_CLAVE = "carrito";
 const CARRITO_MAX_POR_PRODUCTO = 99;
 

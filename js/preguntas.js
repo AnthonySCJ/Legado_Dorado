@@ -1,6 +1,3 @@
-//Preguntas frecuentes (preguntas.html)
-
-
 (function () {
     "use strict";
 

@@ -1,11 +1,7 @@
-/* Dueño: Raúl · Estilos de producto.html (móvil primero) */
-
 .producto-layout {
     display: grid;
     gap: var(--espacio-3);
 }
-
-/* ===== GALERÍA ===== */
 
 .galeria-principal {
     width: 100%;
@@ -46,7 +42,6 @@
     border-color: var(--color-oro);
 }
 
-/* ===== INFORMACIÓN ===== */
 
 .producto-info {
     display: grid;
