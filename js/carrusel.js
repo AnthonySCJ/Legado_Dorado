@@ -1,7 +1,3 @@
-/* js/carrusel.js
-   Dueño: Anthony Sabillón
-   Carrusel de la página de inicio (adaptado del ejemplo visto en clase). */
-
 class Carrusel {
     constructor(nodo, tiempoPorSlide = 4000) {
         if (!nodo) {
@@ -23,7 +19,6 @@ class Carrusel {
         this.activarAutoplay();
     }
 
-    /* Mueve la cinta hasta el slide indicado (da la vuelta al llegar al final). */
     irA(indice) {
         if (this.total === 0) {
             return;
@@ -41,7 +36,6 @@ class Carrusel {
         this.irA(this.indice - 1);
     }
 
-    /* Crea los botones anterior/siguiente y los indicadores de posición. */
     crearNavegacion() {
         var btnAnterior = document.createElement("button");
         btnAnterior.type = "button";
@@ -74,7 +68,6 @@ class Carrusel {
         this.carrusel.appendChild(contenedor);
     }
 
-        /* Pasa de slide automáticamente cada cierto tiempo. */
     iniciar() {
         if (this.total < 2) {
             return;
@@ -88,8 +81,6 @@ class Carrusel {
         this.temporizador = null;
     }
 
-        /* El autoplay se pausa con el mouse o el teclado encima.
-       Quien prefiere menos movimiento no lo recibe. */
     activarAutoplay() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             return;

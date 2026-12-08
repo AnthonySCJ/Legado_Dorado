@@ -1,5 +1,3 @@
-//Dibuja la página carrito.html
-
 (function () {
     "use strict";
 
@@ -21,7 +19,6 @@
     function dibujarCarrito() {
         const lineas = obtenerLineas();
 
-        // Carrito vacío: se muestra el aviso y se oculta la tabla
         bloqueVacio.classList.toggle("oculto", lineas.length > 0);
         bloqueContenido.classList.toggle("oculto", lineas.length === 0);
         if (lineas.length === 0) return;

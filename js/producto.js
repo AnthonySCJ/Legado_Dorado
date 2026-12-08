@@ -13,7 +13,6 @@
     const producto = buscarProductoPorId(obtenerParametroURL("id"));
 
     if (!producto) {
-        // Producto inexistente: se oculta el detalle y se muestra el aviso
         seccionDetalle.classList.add("oculto");
         seccionNoEncontrado.classList.remove("oculto");
         if (seccionRelacionados) seccionRelacionados.classList.add("oculto");
@@ -21,7 +20,6 @@
         return;
     }
 
-    /* ---------- Datos del producto y metadatos de la página ---------- */
     document.title = producto.nombre + " | " + CONFIG.nombreTienda;
     const metaDescripcion = document.querySelector('meta[name="description"]');
     if (metaDescripcion) metaDescripcion.setAttribute("content", producto.descripcion);
@@ -32,7 +30,7 @@
     document.getElementById("producto-precio").textContent = formatoPrecio(producto.precio);
     document.getElementById("producto-descripcion").textContent = producto.descripcion;
 
-    /* ---------- Galería ---------- */
+
     const imagenPrincipal = document.getElementById("imagen-principal");
     const contenedorMiniaturas = document.getElementById("miniaturas");
     const imagenes = Array.isArray(producto.imagenes) && producto.imagenes.length
@@ -65,13 +63,12 @@
     }
     mostrarImagen(0);
 
-    /* ---------- Cantidad y botón de agregar ---------- */
     const campoCantidad = document.getElementById("cantidad");
     const btnMenos = document.getElementById("btn-menos");
     const btnMas = document.getElementById("btn-mas");
     const btnAgregar = document.getElementById("btn-agregar");
 
-    /* Devuelve una cantidad válida (entero entre 1 y el máximo); si no, 1. */
+
     function leerCantidad() {
         const valor = Math.floor(Number(campoCantidad.value));
         if (!Number.isFinite(valor) || valor < 1) return 1;
@@ -93,11 +90,9 @@
             : "No se pudo agregar el producto al carrito");
     });
 
-    /* ---------- Productos relacionados ---------- */
     const listaRelacionados = document.getElementById("lista-relacionados");
 
     if (listaRelacionados) {
-        // Primero los de la misma categoría; si faltan, se completa con otros.
         const otros = productos.filter((p) => p.id !== producto.id);
         const mismaCategoria = otros.filter((p) => p.categoria === producto.categoria);
         const resto = otros.filter((p) => p.categoria !== producto.categoria);

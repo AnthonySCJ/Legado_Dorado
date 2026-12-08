@@ -1,10 +1,3 @@
-/* css/catalogo.css
-   Dueño: Kevin
-   Estilos de catalogo.html (móvil primero).
-   La tarjeta de producto y los campos de formulario ya están en base.css. */
-
-/* ===== CABECERA ===== */
-
 .catalogo-cabecera {
     text-align: center;
     background-color: var(--color-fondo-claro);
@@ -21,8 +14,6 @@
     color: var(--color-texto-suave);
 }
 
-/* ===== LAYOUT: filtros + resultados ===== */
-
 .catalogo-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -37,8 +28,6 @@
 .catalogo-resultados h2 {
     margin-bottom: var(--espacio-3);
 }
-
-/* ===== FILTROS ===== */
 
 .filtros {
     padding: var(--espacio-3);
@@ -75,8 +64,6 @@
     border-color: var(--color-error);
 }
 
-/* ===== BARRA DE RESULTADOS ===== */
-
 .catalogo-barra {
     display: flex;
     flex-direction: column;
@@ -96,8 +83,6 @@
     border: 1px dashed var(--color-oro);
     border-radius: var(--radio);
 }
-
-/* ===== TABLET Y ESCRITORIO ===== */
 
 @media (min-width: 768px) {
     .catalogo-layout {
